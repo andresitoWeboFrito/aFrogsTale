@@ -10,9 +10,9 @@ void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimati
 			{
 				// I'm checking for every place in the array because a shorter animation can end early
 				// and mark the end of the array if  I'm just checking up untill some place has the live flag to false.
-				if (liveAnimations[i].actualFrame < (liveAnimations[i].data->nFrames)) // TODO: -1?
+				if (liveAnimations[i].actualFrame < (liveAnimations[i].data->nFrames - 1))
 				{
-					liveAnimations[i].actualFrame++; // As of now this counter goes from 0 to nFrames. and it should from 0 to nFrames - 1. Or?
+					liveAnimations[i].actualFrame++;
 				}
 				else
 				{
@@ -23,42 +23,6 @@ void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimati
 		*frameCounter = 0;
 	}
 }
-// TODO : delet
-// void updatePlayerAnimation(Player *player)
-// {
-// 	if (player->animation.live)
-// 	{
-// 		if (player->animation.actualFrame < player->animation.data->nFrames) // should be nFrames -1 ?
-// 			player->animation.actualFrame++;
-// 		else
-// 		{
-// 			player->animation.actualFrame = 0;
-// 			player->animation.live = false;
-// 		}
-// 	}
-// }
-
-// // TODO: delete
-// void updateOtherAnimations(CoinsData *coinsData)
-// {
-// 	for (size_t i = 0; i < coinsData->nCoins; i++)
-// 	{
-// 		AnimationInstance *animation = &coinsData->coins[i].currentAnimation;
-
-// 		if (animation->live)
-// 		{
-// 			if (animation->actualFrame < animation->data->nFrames)
-// 			{
-// 				animation->actualFrame++;
-// 			}
-// 			else
-// 			{
-// 				animation->actualFrame = 0;
-// 				animation->live = false;
-// 			}
-// 		}
-// 	}
-// }
 
 const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData)
 {
@@ -83,4 +47,30 @@ const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const A
 		animPtr->data = newAnimationData;
 	}
 	return animPtr;
+}
+
+void resetFinishedAnimations(Player *player, CoinsData *coinsData, EnemiesData *enemiesData)
+{
+	if (player->animation && !player->animation->live)
+	{
+		player->animation = NULL;
+	}
+
+	for (size_t i = 0; i < coinsData->nCoins; i++)
+	{
+		Coin *coin = &coinsData->coins[i];
+		if (coin->animation && !coin->animation->live)
+		{
+			coin->animation = NULL;
+		}
+	}
+
+	for (size_t i = 0; i < enemiesData->nEnemies; i++)
+	{
+		Enemy *enemy = &enemiesData->enemies[i];
+		if (enemy->animation && enemy->animation->live)
+		{
+			enemy->animation = NULL;
+		}
+	}
 }

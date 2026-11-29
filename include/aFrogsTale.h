@@ -208,6 +208,7 @@ void updatePlayerAnimation(Player *player);
 void updateOtherAnimations(CoinsData *coinsData);
 const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData);
 void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimations);
+void resetFinishedAnimations(Player *player, CoinsData *coinsData, EnemiesData *enemiesData);
 
 /* Functions of enemies.c */
 void moveEnemies(GameData *game);

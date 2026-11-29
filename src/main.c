@@ -95,6 +95,7 @@ int main(int argc, char **argv)
 
 		// update the animation frames
 		updateAnimations(&frameCounter, game.liveAnimations);
+		resetFinishedAnimations(&game.player, &game.coinsData, &game.enemiesData);
 		// update the frame counter
 		++frameCounter;
 	}
