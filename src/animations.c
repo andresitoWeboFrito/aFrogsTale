@@ -1,22 +1,28 @@
 #include "aFrogsTale.h"
 
-void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimations)
+void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimations, GameData *game)
 {
 	if (*frameCounter >= (GAME_SPEED / ANIMATION_SPEED))
 	{
 		for (size_t i = 0; i < MAX_ANIMATIONS; i++)
 		{
-			if (liveAnimations[i].live)
+			AnimationInstance *anim = &liveAnimations[i];
+			if (anim->live)
 			{
 				// I'm checking for every place in the array because a shorter animation can end early
 				// and mark the end of the array if  I'm just checking up untill some place has the live flag to false.
-				if (liveAnimations[i].actualFrame < (liveAnimations[i].data->nFrames - 1))
+				if (anim->actualFrame < (anim->data->nFrames - 1))
 				{
-					liveAnimations[i].actualFrame++;
+					anim->actualFrame++;
+					if (anim->actualFrame == anim->data->strikeFrame && anim->callback)
+					{
+						anim->callback(anim->owner, game);
+					}
 				}
 				else
 				{
-					liveAnimations[i].live = false;
+					anim->live = false;
+					// TODO: now I can reset the owner directly here !
 				}
 			}
 		}
@@ -24,7 +30,7 @@ void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimati
 	}
 }
 
-const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData)
+const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData, const void *owner, onStrikeCallback callback)
 {
 	size_t i = 0;
 	AnimationInstance *animPtr = NULL;
@@ -45,6 +51,7 @@ const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const A
 		animPtr->actualFrame = 0;
 		animPtr->live = true;
 		animPtr->data = newAnimationData;
+		animPtr->callback = callback;
 	}
 	return animPtr;
 }

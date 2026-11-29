@@ -22,7 +22,7 @@ bool loadSprite(Texture2D *texture, const char *name)
 	return true;
 }
 
-bool loadAnimation(AnimationData *animationData, const char *name, unsigned int nFrames)
+bool loadAnimation(AnimationData *animationData, const char *name, unsigned int strikeFrame)
 {
 	// Build the full path to the file
 	char fullPath[256];
@@ -36,7 +36,16 @@ bool loadAnimation(AnimationData *animationData, const char *name, unsigned int 
 		printf("%sUnable to load the %s sprite sheet!\n%s", TERM_RED, name, TERM_RESET);
 		return false;
 	}
-	animationData->nFrames = nFrames;
+	animationData->nFrames = animationData->spriteSheet.width / SPRITE_SIZE;
+	if (strikeFrame >= animationData->nFrames)
+	{
+		printf("%sThe strike frame for %s is out of bounds. Max is %u (= nFrames - 1), inputed is %u\n %s", TERM_YELLOW, name, (animationData->nFrames - 1), strikeFrame, TERM_RESET);
+		animationData->strikeFrame = 0;
+	}
+	else
+	{
+		animationData->strikeFrame = strikeFrame;
+	}
 	return true;
 }
 
@@ -63,15 +72,15 @@ bool loadAllSpritesAndAnimations(Sprites *sprites, AnimationsDatabase *animation
 		return false;
 
 	// Animations
-	else if (!loadAnimation(&animations->PlayerBasicAttackRight, "player_attack_right.png", 4))
+	else if (!loadAnimation(&animations->PlayerBasicAttackRight, "player_attack_right.png", 3))
 		return false;
-	else if (!loadAnimation(&animations->PlayerBasicAttackLeft, "player_attack_left.png", 4))
+	else if (!loadAnimation(&animations->PlayerBasicAttackLeft, "player_attack_left.png", 3))
 		return false;
-	else if (!loadAnimation(&animations->CollectCoin, "collect_coin.png", 4))
+	else if (!loadAnimation(&animations->CollectCoin, "collect_coin.png", 0))
 		return false;
-	else if (!loadAnimation(&animations->EnemyBasicAttackLeft, "enemy_attack_left.png", 4))
+	else if (!loadAnimation(&animations->EnemyBasicAttackLeft, "enemy_attack_left.png", 3))
 		return false;
-	else if (!loadAnimation(&animations->EnemyBasicAttackRight, "enemy_attack_right.png", 4))
+	else if (!loadAnimation(&animations->EnemyBasicAttackRight, "enemy_attack_right.png", 3))
 		return false;
 	else
 		return true;

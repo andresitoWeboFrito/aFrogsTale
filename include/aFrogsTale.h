@@ -23,6 +23,8 @@
 #define TERM_YELLOW "\033[33m"
 #define TERM_RESET "\033[0m"
 
+typedef void (*onStrikeCallback)(const void *, void *);
+
 // enums
 typedef enum
 {
@@ -60,12 +62,15 @@ typedef struct
 {
 	Texture2D spriteSheet;
 	unsigned int nFrames;
+	unsigned int strikeFrame;
 } AnimationData;
 
 typedef struct
 {
 	const AnimationData *data;
 	unsigned int actualFrame;
+	const void *owner;
+	onStrikeCallback callback;
 	bool live;
 } AnimationInstance;
 
@@ -185,7 +190,7 @@ void checkPressedKeys(GameData *game, float *timer);
 /* Functions of utils.c */
 bool isPosEqual(Position pos1, Position pos2);
 bool loadSprite(Texture2D *texture, const char *name);
-bool loadAnimation(AnimationData *animationData, const char *name, unsigned int nFrames);
+bool loadAnimation(AnimationData *animationData, const char *name, unsigned int strikeFrame);
 bool loadAllSpritesAndAnimations(Sprites *sprites, AnimationsDatabase *animations);
 Position calcNewPosition(Position oldPos, Direction direction);
 TileStatus checkTile(Position desiredTile, GameData *game);
@@ -196,6 +201,8 @@ double calcDistance(Position pos1, Position pos2);
 /* Functions of combat.c */
 void playerAttack(Player *player, EnemiesData *enemiesData, size_t *score, AnimationInstance *liveAnimations, const AnimationsDatabase *animationDB);
 Enemy *findAttackedEnemy(Position playerPos, Direction attackDir, EnemiesData *enemiesData);
+void onPlayerStrikeFrame(const void *owner, void *gameData);
+void onEnemyStrikeFrame(const void *owner, void *gameData);
 
 /* Functions of collisions.c */
 void checkCollisionWithCoins(CoinsData *coinsData, Position player, size_t *score, AnimationInstance *liveAnimations, const AnimationsDatabase *animationsDatabase);
@@ -206,8 +213,8 @@ void checkMovementCollisions(GameData *game, Direction playerDir);
 // void bumpIntoEnemy(const Player *player, Position enemyPosition, const Sprites *sprites);
 void updatePlayerAnimation(Player *player);
 void updateOtherAnimations(CoinsData *coinsData);
-const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData);
-void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimations);
+const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData, const void *owner, onStrikeCallback callback);
+void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimations, GameData *game);
 void resetFinishedAnimations(Player *player, CoinsData *coinsData, EnemiesData *enemiesData);
 
 /* Functions of enemies.c */

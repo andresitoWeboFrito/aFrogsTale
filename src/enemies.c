@@ -66,15 +66,12 @@ void attackPlayer(Player *player, Enemy *enemy, AnimationInstance *liveAnimation
 		if (enemy->dir == Left)
 		{
 			printf("Attacking enemy to the left\n");
-			enemy->animation = addAnimation(liveAnimations, &db->EnemyBasicAttackLeft);
+			enemy->animation = addAnimation(liveAnimations, &db->EnemyBasicAttackLeft, enemy, onEnemyStrikeFrame);
 		}
 		else
 		{
 			printf("Attacking enemy to the right\n");
-			enemy->animation = addAnimation(liveAnimations, &db->EnemyBasicAttackRight);
+			enemy->animation = addAnimation(liveAnimations, &db->EnemyBasicAttackRight, enemy, onEnemyStrikeFrame);
 		}
 	}
-
-	// TODO: sync dealing damage with end of animation
-	// player->lives--;
 }

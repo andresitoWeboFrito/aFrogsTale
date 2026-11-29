@@ -7,7 +7,7 @@ void checkCollisionWithCoins(CoinsData *coinsData, Position player, size_t *scor
 		if (isPosEqual(coinsData->coins[i].pos, player) && !coinsData->coins[i].collected)
 		{
 			coinsData->coins[i].collected = true;
-			coinsData->coins[i].animation = addAnimation(liveAnimations, &animationsDatabase->CollectCoin);
+			coinsData->coins[i].animation = addAnimation(liveAnimations, &animationsDatabase->CollectCoin, &coinsData->coins[i], NULL);
 			coinsData->remaininCoins--;
 			*score = *score + 10;
 			return;

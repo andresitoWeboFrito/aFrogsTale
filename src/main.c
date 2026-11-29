@@ -6,16 +6,13 @@ TODOS:
 	- add more animations (collecting coins, door opening, etc)
 	- create a relevant utils for each "function" (i.e. animation utils, enemies utils, map utils and so)
 	- improve combat (more life points for enemies, different attacks, enemies attack back...)
-	- make enemies move
 	- add map generator
 	- add the bump with an enemy animation (hard coded?)
 	- improve walls and borders
 	- add different ground textures
 	- add sounds
 	- add main title and ui?
-	- make the animation Instances to be stored in dynamic memory (malloc). I think this is a must when i have multiple animations?
 	- function to update all of the timers
-	- Reset the pointer to an animation?
 	*/
 
 bool initGame(GameData *game)
@@ -94,7 +91,7 @@ int main(int argc, char **argv)
 		EndDrawing();
 
 		// update the animation frames
-		updateAnimations(&frameCounter, game.liveAnimations);
+		updateAnimations(&frameCounter, game.liveAnimations, &game);
 		resetFinishedAnimations(&game.player, &game.coinsData, &game.enemiesData);
 		// update the frame counter
 		++frameCounter;

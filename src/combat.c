@@ -5,11 +5,11 @@ void playerAttack(Player *player, EnemiesData *enemiesData, size_t *score, Anima
 {
 	if (player->lookDir == Right)
 	{
-		player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackRight);
+		player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackRight, player, onPlayerStrikeFrame);
 	}
 	else
 	{
-		player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackLeft);
+		player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackLeft, player, onPlayerStrikeFrame);
 	}
 
 	// figure out if there is any enemy in the direction of attack
@@ -43,4 +43,27 @@ Enemy *findAttackedEnemy(Position playerPos, Direction attackDir, EnemiesData *e
 	}
 
 	return attackedEnemy;
+}
+
+void onPlayerStrikeFrame(const void *owner, void *gameData)
+{
+	printf("Player callback called\n");
+
+	const Player *player = (Player *)owner;
+	GameData *game = (GameData *)gameData;
+
+	// TileStatus attackedTile = checkTile(calcNewPosition(player->pos, player->lookDir), game);
+
+	// if (!attackedTile.free && attackedTile.item == EnemyEntity)
+	// {
+	// 	Enemy *attackedEnemy = (Enemy *)attackedTile.itemPtr;
+	// 	attackedEnemy->alive = false;
+	// }
+}
+void onEnemyStrikeFrame(const void *owner, void *gameData)
+{
+	const Enemy *enemy = (Enemy *)(owner);
+	GameData *game = (GameData *)gameData;
+	// TODO: rest
+	printf("enemy callback called\n");
 }
