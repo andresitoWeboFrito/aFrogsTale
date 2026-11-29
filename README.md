@@ -2,11 +2,11 @@ So lets make a game about some samurai frogs, shouldn't we?
 
 This is the game I'm planing to work for the next few weeks in terra. It is a game about a warrior frog made in c using raylib!
 
-![aFrogsTaleWeek4](readme_imgs/AFrogsTaleWeek5.png)
+![aFrogsTaleWeek4](readme_imgs/AFrogsTaleWeek6.png)
 
 ## Getting the game
 
-You can get the latest release from [here](https://github.com/andresitoWeboFrito/aFrogsTale/releases/tag/week5)
+You can get the latest release from [here](https://github.com/andresitoWeboFrito/aFrogsTale/releases/tag/week6)
 
 ## Compiling
 ### Compiling the raylib library
