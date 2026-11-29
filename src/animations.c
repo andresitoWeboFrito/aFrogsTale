@@ -52,6 +52,7 @@ const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const A
 		animPtr->live = true;
 		animPtr->data = newAnimationData;
 		animPtr->callback = callback;
+		animPtr->owner = owner;
 	}
 	return animPtr;
 }
