@@ -69,6 +69,10 @@ bool loadAllSpritesAndAnimations(Sprites *sprites, AnimationsDatabase *animation
 		return false;
 	else if (!loadAnimation(&animations->CollectCoin, "collect_coin.png", 4))
 		return false;
+	else if (!loadAnimation(&animations->EnemyBasicAttackLeft, "enemy_attack_left.png", 4))
+		return false;
+	else if (!loadAnimation(&animations->EnemyBasicAttackRight, "enemy_attack_right.png", 4))
+		return false;
 	else
 		return true;
 }

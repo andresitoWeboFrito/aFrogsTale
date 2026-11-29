@@ -94,7 +94,7 @@ typedef struct
 typedef struct
 {
 	Position pos;
-	AnimationInstance *animation;
+	const AnimationInstance *animation;
 	bool collected;
 } Coin;
 
@@ -111,7 +111,7 @@ typedef struct
 	Direction dir;
 	float movementTimer;
 	unsigned int viewDistance;
-	AnimationInstance *animation;
+	const AnimationInstance *animation;
 	bool alive;
 } Enemy;
 
@@ -126,7 +126,7 @@ typedef struct
 	Position pos;
 	Direction lookDir;
 	unsigned int lives;
-	AnimationInstance *animation;
+	const AnimationInstance *animation;
 } Player;
 
 typedef struct
@@ -176,7 +176,7 @@ void renderPlayer(Player *player, Sprites *sprites);
 void renderCoins(CoinsData *coinsData, const Texture2D *coinSprite);
 void renderExit(const DoorInfo *door, const Texture2D *openDoorSprite, const Texture2D *closeDoorSprite);
 void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites);
-void renderAnimation(AnimationInstance *animation, Position pos);
+void renderAnimation(const AnimationInstance *animation, Position pos);
 void renderCounters(const GameData *game);
 
 /* Functions of input.c */
@@ -211,7 +211,9 @@ void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimati
 void resetFinishedAnimations(Player *player, CoinsData *coinsData, EnemiesData *enemiesData);
 
 /* Functions of enemies.c */
-void moveEnemies(GameData *game);
+void updateEnemies(GameData *game);
+void calcNewEnemyPos(Position playerPos, Enemy *enemy, GameData *game);
+void attackPlayer(Player *player, Enemy *enemy, AnimationInstance *liveAnimations, const AnimationsDatabase *db);
 
 /* Fucntions of init.c */
 void addCoin(CoinsData *coinsData, Position pos);

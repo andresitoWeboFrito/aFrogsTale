@@ -1,16 +1,5 @@
 #include "aFrogsTale.h"
 
-/*
- Movement of the enemies:
- 1. They should move slow (every x frames)
- 2. They should move when the player is in rage of them ( when they "see" him)
- 3. they should attack the player when on the adjacent tile, but no hop on the same tile as him
- 4. only while alive
- 5. they do each one needs a timer of the last time it moved
- 6. all the timers should be updated as per slice
- -> so we are having classes in c. Great :)
-*/
-
 // TODO:  change this so the check tile only takes what it needs
 void calcNewEnemyPos(Position playerPos, Enemy *enemy, GameData *game)
 {
@@ -30,9 +19,9 @@ void calcNewEnemyPos(Position playerPos, Enemy *enemy, GameData *game)
 	{
 		enemy->pos = newPos;
 	}
-	else
+	else if (tileStatus.item != PlayerEntity) // if just before the player don"t change to the other dir
 	{
-		// The desired tile is blocked, try with the shortes direction
+		// The desired tile is blocked, try with the shortest direction
 		newPos = calcNewPosition(enemy->pos, shortDir);
 		tileStatus = checkTile(newPos, game);
 		if (tileStatus.free)
@@ -47,7 +36,7 @@ void calcNewEnemyPos(Position playerPos, Enemy *enemy, GameData *game)
 	}
 }
 
-void moveEnemies(GameData *game)
+void updateEnemies(GameData *game)
 {
 	for (size_t i = 0; i < game->enemiesData.nEnemies; i++)
 	{
@@ -55,26 +44,37 @@ void moveEnemies(GameData *game)
 		if (enemy->alive && enemy->movementTimer > ENEMY_MOVEMENT_TIMER)
 		{
 			// Check if the player is in "viewing distance"
-			if (calcDistance(game->player.pos, enemy->pos) <= enemy->viewDistance)
+			TileStatus nextTile = checkTile(calcNewPosition(enemy->pos, enemy->dir), game);
+
+			if (!nextTile.free && nextTile.item == PlayerEntity)
+			{
+				attackPlayer(&game->player, enemy, game->liveAnimations, &game->animationsDataBase);
+			}
+			else if (calcDistance(game->player.pos, enemy->pos) <= enemy->viewDistance)
 			{
 				calcNewEnemyPos(game->player.pos, enemy, game);
-				enemy->movementTimer = 0;
 			}
+			enemy->movementTimer = 0;
 		}
 	}
 }
 
-void attackPlayer(Player *player, Enemy *enemy)
+void attackPlayer(Player *player, Enemy *enemy, AnimationInstance *liveAnimations, const AnimationsDatabase *db)
 {
-	if (enemy->dir == Left)
+	if (enemy->animation == NULL) // TODO: maybe I need a state machine for this to only update when the state is different to attacking
 	{
-		// animation of attack left
-	}
-	else
-	{
-		// animation of attack to the right
+		if (enemy->dir == Left)
+		{
+			printf("Attacking enemy to the left\n");
+			enemy->animation = addAnimation(liveAnimations, &db->EnemyBasicAttackLeft);
+		}
+		else
+		{
+			printf("Attacking enemy to the right\n");
+			enemy->animation = addAnimation(liveAnimations, &db->EnemyBasicAttackRight);
+		}
 	}
 
 	// TODO: sync dealing damage with end of animation
-	player->lives--;
+	// player->lives--;
 }

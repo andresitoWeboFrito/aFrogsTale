@@ -79,7 +79,7 @@ int main(int argc, char **argv)
 		checkPressedKeys(&game, &timer);
 
 		// Actions of the enemies
-		moveEnemies(&game);
+		updateEnemies(&game);
 
 		// draw each frame
 		BeginDrawing();

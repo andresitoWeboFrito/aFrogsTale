@@ -68,7 +68,7 @@ void resetFinishedAnimations(Player *player, CoinsData *coinsData, EnemiesData *
 	for (size_t i = 0; i < enemiesData->nEnemies; i++)
 	{
 		Enemy *enemy = &enemiesData->enemies[i];
-		if (enemy->animation && enemy->animation->live)
+		if (enemy->animation && !enemy->animation->live)
 		{
 			enemy->animation = NULL;
 		}

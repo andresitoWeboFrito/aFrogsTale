@@ -18,7 +18,7 @@ void renderBackground(char **map, const Sprites *sprites)
 	}
 }
 
-void renderAnimation(AnimationInstance *animation, Position pos)
+void renderAnimation(const AnimationInstance *animation, Position pos)
 {
 	// TODO: maybe put the rectangle with the Animation struct to not create it eeevery time
 	// Create the rectangle to take out only one sprite from the sprite sheet
@@ -76,7 +76,11 @@ void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites)
 
 		if (enemy->alive)
 		{
-			if (enemy->dir == Left)
+			if (enemy->animation && enemy->animation->live)
+			{
+				renderAnimation(enemy->animation, enemy->pos);
+			}
+			else if (enemy->dir == Left)
 				DrawTexture(sprites->enemyLeft, enemy->pos.x * SPRITE_SIZE, enemy->pos.y * SPRITE_SIZE, WHITE);
 			else
 				DrawTexture(sprites->enemyRight, enemy->pos.x * SPRITE_SIZE, enemy->pos.y * SPRITE_SIZE, WHITE);
