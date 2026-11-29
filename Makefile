@@ -12,7 +12,8 @@ SRC = 	src/main.c \
 		src/combat.c  \
 		src/collisions.c \
 		src/animations.c \
-		src/enemies.c
+		src/enemies.c \
+		src/init.c
 
 OBJ = $(SRC:.c=.o)
 

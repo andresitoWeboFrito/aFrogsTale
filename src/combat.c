@@ -1,15 +1,15 @@
 #include "aFrogsTale.h"
 
 // TODO: right now the attack direction will only be left or right
-void playerAttack(Player *player, EnemiesData *enemiesData, const AnimationsDatabase *animationDB, size_t * score)
+void playerAttack(Player *player, EnemiesData *enemiesData, size_t *score, AnimationInstance *liveAnimations, const AnimationsDatabase *animationDB)
 {
 	if (player->lookDir == Right)
 	{
-		player->animation = instantiateAnimation(&animationDB->BasicPlayerAttackRight);
+		player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackRight);
 	}
 	else
 	{
-		player->animation = instantiateAnimation(&animationDB->BasicPlayerAttackLeft);
+		player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackLeft);
 	}
 
 	// figure out if there is any enemy in the direction of attack

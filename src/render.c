@@ -31,11 +31,12 @@ void renderAnimation(AnimationInstance *animation, Position pos)
 	DrawTextureRec(animation->data->spriteSheet, frameRectangle, posVector, WHITE);
 }
 
+// TODO: reset the animation to null once it has finished?
 void renderPlayer(Player *player, Sprites *sprites)
 {
-	if (player->animation.live)
+	if (player->animation && player->animation->live)
 	{
-		renderAnimation(&player->animation, player->pos);
+		renderAnimation(player->animation, player->pos);
 	}
 	else if (player->lookDir == Right)
 		DrawTexture(sprites->playerRight, player->pos.x * SPRITE_SIZE, player->pos.y * SPRITE_SIZE, WHITE);
@@ -52,9 +53,9 @@ void renderCoins(CoinsData *coinsData, const Texture2D *coinSprite)
 		{
 			DrawTexture(*coinSprite, coin->pos.x * SPRITE_SIZE, coin->pos.y * SPRITE_SIZE, WHITE);
 		}
-		else if (coin->currentAnimation.live)
+		else if (coin->animation && coin->animation->live)
 		{
-			renderAnimation(&coin->currentAnimation, coin->pos);
+			renderAnimation(coin->animation, coin->pos);
 		}
 	}
 }

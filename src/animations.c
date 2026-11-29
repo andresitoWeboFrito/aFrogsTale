@@ -1,74 +1,86 @@
 #include "aFrogsTale.h"
 
-void updateAnimations(unsigned int *frameCounter, CoinsData *coins, Player *player)
+void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimations)
 {
 	if (*frameCounter >= (GAME_SPEED / ANIMATION_SPEED))
 	{
-		updatePlayerAnimation(player);
-		// to be added when i have other animations coins door, etc
-		// updateEnemiesAnimations();
-		updateOtherAnimations(coins);
+		for (size_t i = 0; i < MAX_ANIMATIONS; i++)
+		{
+			if (liveAnimations[i].live)
+			{
+				// I'm checking for every place in the array because a shorter animation can end early
+				// and mark the end of the array if  I'm just checking up untill some place has the live flag to false.
+				if (liveAnimations[i].actualFrame < (liveAnimations[i].data->nFrames)) // TODO: -1?
+				{
+					liveAnimations[i].actualFrame++; // As of now this counter goes from 0 to nFrames. and it should from 0 to nFrames - 1. Or?
+				}
+				else
+				{
+					liveAnimations[i].live = false;
+				}
+			}
+		}
 		*frameCounter = 0;
 	}
 }
+// TODO : delet
+// void updatePlayerAnimation(Player *player)
+// {
+// 	if (player->animation.live)
+// 	{
+// 		if (player->animation.actualFrame < player->animation.data->nFrames) // should be nFrames -1 ?
+// 			player->animation.actualFrame++;
+// 		else
+// 		{
+// 			player->animation.actualFrame = 0;
+// 			player->animation.live = false;
+// 		}
+// 	}
+// }
 
-void updatePlayerAnimation(Player *player)
+// // TODO: delete
+// void updateOtherAnimations(CoinsData *coinsData)
+// {
+// 	for (size_t i = 0; i < coinsData->nCoins; i++)
+// 	{
+// 		AnimationInstance *animation = &coinsData->coins[i].currentAnimation;
+
+// 		if (animation->live)
+// 		{
+// 			if (animation->actualFrame < animation->data->nFrames)
+// 			{
+// 				animation->actualFrame++;
+// 			}
+// 			else
+// 			{
+// 				animation->actualFrame = 0;
+// 				animation->live = false;
+// 			}
+// 		}
+// 	}
+// }
+
+const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData)
 {
-	if (player->animation.live)
+	size_t i = 0;
+	AnimationInstance *animPtr = NULL;
+
+	while (i < MAX_ANIMATIONS && liveAnimations[i].live != false)
 	{
-		if (player->animation.actualFrame < player->animation.data->nFrames) // should be nFrames -1 ?
-			player->animation.actualFrame++;
-		else
-		{
-			player->animation.actualFrame = 0;
-			player->animation.live = false;
-		}
+		++i;
 	}
-}
-
-void updateOtherAnimations(CoinsData *coinsData)
-{
-	for (size_t i = 0; i < coinsData->nCoins; i++)
+	if (i == MAX_ANIMATIONS)
 	{
-		AnimationInstance *animation = &coinsData->coins[i].currentAnimation;
-
-		if (animation->live)
-		{
-			if (animation->actualFrame < animation->data->nFrames)
-			{
-				animation->actualFrame++;
-			}
-			else
-			{
-				animation->actualFrame = 0;
-				animation->live = false;
-			}
-		}
+		printf("%sCan't store more animations in the array\n%s", TERM_YELLOW, TERM_RESET);
+		return animPtr;
 	}
+
+	if (newAnimationData != NULL)
+	{
+		animPtr = &liveAnimations[i];
+		animPtr->actualFrame = 0;
+		animPtr->live = true;
+		animPtr->data = newAnimationData;
+	}
+	return animPtr;
 }
-
-AnimationInstance instantiateAnimation(const AnimationData *data)
-{
-	AnimationInstance instance;
-	instance.data = data;
-	instance.actualFrame = 0;
-	instance.live = true; // TODO: Do I really need the live flag?
-
-	return instance;
-}
-
-// TODO: return pointer or Animation instance?
-const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationsDatabase *db, AnimationName newAnimation)
-{
-
-	// search for the first free space (animation not playing ||)
-	// put the data of the desired animation
-	// return a pointer to the animation
-	// or nullptr if its not really live
-}
-
-
-/*
- I want a funciton to add a new animation to the live animation array
- If an entity has one assigned play it if not play the standing animation
-*/

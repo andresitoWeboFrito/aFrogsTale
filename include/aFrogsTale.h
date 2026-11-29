@@ -41,15 +41,6 @@ typedef enum
 
 typedef enum
 {
-	PlayerBasicAttackRight,
-	PlayerBasicAttackLeft,
-	CoinCollected,
-	EnemyBasicAttackLeft,
-	EnemyBasicAttackRight
-} AnimationName;
-
-typedef enum
-{
 	EnemyEntity,
 	PlayerEntity,
 	WallEntity,
@@ -80,9 +71,11 @@ typedef struct
 
 typedef struct
 {
-	AnimationData BasicPlayerAttackLeft;
-	AnimationData BasicPlayerAttackRight;
+	AnimationData PlayerBasicAttackLeft;
+	AnimationData PlayerBasicAttackRight;
 	AnimationData CollectCoin;
+	AnimationData EnemyBasicAttackLeft;
+	AnimationData EnemyBasicAttackRight;
 } AnimationsDatabase;
 
 typedef struct
@@ -101,7 +94,7 @@ typedef struct
 typedef struct
 {
 	Position pos;
-	AnimationInstance currentAnimation;
+	AnimationInstance *animation;
 	bool collected;
 } Coin;
 
@@ -118,7 +111,7 @@ typedef struct
 	Direction dir;
 	float movementTimer;
 	unsigned int viewDistance;
-	AnimationInstance currentAnimation;
+	AnimationInstance *animation;
 	bool alive;
 } Enemy;
 
@@ -133,7 +126,7 @@ typedef struct
 	Position pos;
 	Direction lookDir;
 	unsigned int lives;
-	AnimationInstance animation;
+	AnimationInstance *animation;
 } Player;
 
 typedef struct
@@ -176,8 +169,6 @@ void parseMap(GameData *game);
 bool checkMap(char **map);
 bool checkWalls(char **map);
 bool checkItems(char **map);
-void addCoin(CoinsData *coinsData, Position pos);
-void addEnemy(EnemiesData *enemiesData, Position pos);
 
 /* Functions of render.c */
 void renderBackground(char **map, const Sprites *sprites);
@@ -203,20 +194,25 @@ void calcMovementDirections(Position endPos, Position initialPos, Direction *lon
 double calcDistance(Position pos1, Position pos2);
 
 /* Functions of combat.c */
-void playerAttack(Player *player, EnemiesData *enemiesData, const AnimationsDatabase *animationDB, size_t *score);
+void playerAttack(Player *player, EnemiesData *enemiesData, size_t *score, AnimationInstance *liveAnimations, const AnimationsDatabase *animationDB);
 Enemy *findAttackedEnemy(Position playerPos, Direction attackDir, EnemiesData *enemiesData);
 
 /* Functions of collisions.c */
-void checkCollisionWithCoins(CoinsData *coinsData, Position player, size_t *score, const AnimationsDatabase *animationsDatabase);
+void checkCollisionWithCoins(CoinsData *coinsData, Position player, size_t *score, AnimationInstance *liveAnimations, const AnimationsDatabase *animationsDatabase);
 bool isCollidingWithEnemies(Position playerPos, const EnemiesData *enemiesData);
 void checkMovementCollisions(GameData *game, Direction playerDir);
 
 /* Functions of animations.c */
 // void bumpIntoEnemy(const Player *player, Position enemyPosition, const Sprites *sprites);
 void updatePlayerAnimation(Player *player);
-void updateAnimations(unsigned int *frameCounter, CoinsData *coins, Player *player);
 void updateOtherAnimations(CoinsData *coinsData);
-AnimationInstance instantiateAnimation(const AnimationData *data);
+const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData);
+void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimations);
 
 /* Functions of enemies.c */
 void moveEnemies(GameData *game);
+
+/* Fucntions of init.c */
+void addCoin(CoinsData *coinsData, Position pos);
+void addEnemy(EnemiesData *enemiesData, Position pos);
+void initLiveAnimations(AnimationInstance *liveAnimations);

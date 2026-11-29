@@ -1,13 +1,13 @@
 #include "aFrogsTale.h"
 
-void checkCollisionWithCoins(CoinsData *coinsData, Position player, size_t *score, const AnimationsDatabase *animationsDatabase)
+void checkCollisionWithCoins(CoinsData *coinsData, Position player, size_t *score, AnimationInstance *liveAnimations, const AnimationsDatabase *animationsDatabase)
 {
 	for (size_t i = 0; i < coinsData->nCoins; i++)
 	{
 		if (isPosEqual(coinsData->coins[i].pos, player) && !coinsData->coins[i].collected)
 		{
 			coinsData->coins[i].collected = true;
-			coinsData->coins[i].currentAnimation = instantiateAnimation(&animationsDatabase->CollectCoin);
+			coinsData->coins[i].animation = addAnimation(liveAnimations, &animationsDatabase->CollectCoin);
 			coinsData->remaininCoins--;
 			*score = *score + 10;
 			return;
@@ -52,7 +52,7 @@ void checkMovementCollisions(GameData *game, Direction playerDir)
 		game->player.pos = newPos;
 	}
 	// check if a coin is collected
-	checkCollisionWithCoins(&game->coinsData, game->player.pos, &game->score, &game->animationsDataBase);
+	checkCollisionWithCoins(&game->coinsData, game->player.pos, &game->score, game->liveAnimations, &game->animationsDataBase);
 	if (game->coinsData.remaininCoins == 0)
 	{
 		game->door.isOpen = true;

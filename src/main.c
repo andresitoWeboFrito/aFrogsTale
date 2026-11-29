@@ -3,8 +3,8 @@
 /*
 TODOS:
 	- sync enemy with attack animation
-	- add door info struct
 	- add more animations (collecting coins, door opening, etc)
+	- create a relevant utils for each "function" (i.e. animation utils, enemies utils, map utils and so)
 	- improve combat (more life points for enemies, different attacks, enemies attack back...)
 	- make enemies move
 	- add map generator
@@ -15,6 +15,7 @@ TODOS:
 	- add main title and ui?
 	- make the animation Instances to be stored in dynamic memory (malloc). I think this is a must when i have multiple animations?
 	- function to update all of the timers
+	- Reset the pointer to an animation?
 	*/
 
 bool initGame(GameData *game)
@@ -27,13 +28,13 @@ bool initGame(GameData *game)
 
 	game->player.lookDir = Right;
 	game->player.lives = 3;
-	game->player.animation.live = false;
+	game->player.animation = NULL;
 	game->coinsData.nCoins = 0;
 	game->enemiesData.nEnemies = 0;
 	game->door.isOpen = false;
 	game->state = Playing;
 	game->score = 0;
-	game->liveAnimations = {0};
+	initLiveAnimations(game->liveAnimations);
 
 	if (!checkMap(game->map))
 		return false;
@@ -93,7 +94,7 @@ int main(int argc, char **argv)
 		EndDrawing();
 
 		// update the animation frames
-		updateAnimations(&frameCounter, &game.coinsData, &game.player);
+		updateAnimations(&frameCounter, game.liveAnimations);
 		// update the frame counter
 		++frameCounter;
 	}
