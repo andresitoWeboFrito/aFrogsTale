@@ -13,6 +13,7 @@ TODOS:
 	- add sounds
 	- add main title and ui?
 	- function to update all of the timers
+	- move the update of the game state to somewhere else?
 	*/
 
 bool initGame(GameData *game)
