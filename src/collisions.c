@@ -63,7 +63,7 @@ void checkMovementCollisions(GameData *game, Direction playerDir)
 	{
 		game->state = Won;
 	}
-	else if (game->player.lives == 0)
+	else if (game->player.lives <= 0) // TODO: move the check of the game state to somewhere else?
 	{
 		game->state = Died;
 	}

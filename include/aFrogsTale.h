@@ -199,7 +199,7 @@ void calcMovementDirections(Position endPos, Position initialPos, Direction *lon
 double calcDistance(Position pos1, Position pos2);
 
 /* Functions of combat.c */
-void playerAttack(Player *player, EnemiesData *enemiesData, size_t *score, AnimationInstance *liveAnimations, const AnimationsDatabase *animationDB);
+void playerAttack(Player *player, AnimationInstance *liveAnimations, const AnimationsDatabase *animationDB);
 Enemy *findAttackedEnemy(Position playerPos, Direction attackDir, EnemiesData *enemiesData);
 void onPlayerStrikeFrame(const void *owner, void *gameData);
 void onEnemyStrikeFrame(const void *owner, void *gameData);
