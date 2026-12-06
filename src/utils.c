@@ -62,6 +62,8 @@ bool loadAllSpritesAndAnimations(Sprites *sprites, AnimationsDatabase *animation
 		return false;
 	else if (!loadSprite(&sprites->enemyRight, "enemy_right.png"))
 		return false;
+	else if (!loadSprite(&sprites->enemyDead, "enemy_dead.png"))
+		return false;
 	else if (!loadSprite(&sprites->ground, "ground.png"))
 		return false;
 	else if (!loadSprite(&sprites->playerLeft, "player_left.png"))

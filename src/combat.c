@@ -55,11 +55,5 @@ void onEnemyStrikeFrame(const void *owner, void *gameData)
 	{
 		Player *player = (Player *)attackedTile.itemPtr;
 		player->lives = player->lives - 1;
-
-		if (player->lives <= 0)
-		{
-			// TODO: move the game update status to a global place to check for every change?
-			game->state = Died;
-		}
 	}
 }

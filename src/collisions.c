@@ -53,18 +53,10 @@ void checkMovementCollisions(GameData *game, Direction playerDir)
 	}
 	// check if a coin is collected
 	checkCollisionWithCoins(&game->coinsData, game->player.pos, &game->score, game->liveAnimations, &game->animationsDataBase);
+
+	// TODO: Should this be done in some other place?
 	if (game->coinsData.remaininCoins == 0)
 	{
 		game->door.isOpen = true;
-	}
-
-	// Update the game status
-	if (isPosEqual(game->player.pos, game->door.pos) && game->coinsData.remaininCoins == 0)
-	{
-		game->state = Won;
-	}
-	else if (game->player.lives <= 0) // TODO: move the check of the game state to somewhere else?
-	{
-		game->state = Died;
 	}
 }

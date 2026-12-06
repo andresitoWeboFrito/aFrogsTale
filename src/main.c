@@ -48,6 +48,22 @@ bool initGame(GameData *game)
 	return true;
 }
 
+void updateGameState(GameData *game)
+{
+	if (game->player.lives <= 0)
+	{
+		game->state = Died;
+	}
+	else if (game->coinsData.remaininCoins == 0 && isPosEqual(game->player.pos, game->door.pos))
+	{
+		game->state = Won;
+	}
+	else
+	{
+		game->state = Playing;
+	}
+}
+
 int main(int argc, char **argv)
 {
 	GameData game;
@@ -84,10 +100,9 @@ int main(int argc, char **argv)
 		ClearBackground(BLACK);
 		renderBackground(game.map, &game.sprites);
 		renderExit(&game.door, &game.sprites.doorOpen, &game.sprites.doorClosed);
-
-		renderPlayer(&game.player, &game.sprites);
 		renderCoins(&game.coinsData, &game.sprites.coin);
 		renderEnemies(&game.enemiesData, &game.sprites);
+		renderPlayer(&game.player, &game.sprites);
 		renderCounters(&game);
 		EndDrawing();
 
@@ -96,6 +111,8 @@ int main(int argc, char **argv)
 		resetFinishedAnimations(&game.player, &game.coinsData, &game.enemiesData);
 		// update the frame counter
 		++frameCounter;
+		// update the game state
+		updateGameState(&game);
 	}
 	CloseWindow();
 

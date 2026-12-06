@@ -77,14 +77,14 @@ void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites)
 		if (enemy->alive)
 		{
 			if (enemy->animation && enemy->animation->live)
-			{
 				renderAnimation(enemy->animation, enemy->pos);
-			}
 			else if (enemy->dir == Left)
 				DrawTexture(sprites->enemyLeft, enemy->pos.x * SPRITE_SIZE, enemy->pos.y * SPRITE_SIZE, WHITE);
 			else
 				DrawTexture(sprites->enemyRight, enemy->pos.x * SPRITE_SIZE, enemy->pos.y * SPRITE_SIZE, WHITE);
 		}
+		else
+			DrawTexture(sprites->enemyDead, enemy->pos.x * SPRITE_SIZE, enemy->pos.y * SPRITE_SIZE, WHITE);
 	}
 }
 

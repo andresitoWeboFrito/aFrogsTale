@@ -94,6 +94,7 @@ typedef struct
 	Texture2D doorOpen;
 	Texture2D enemyLeft;
 	Texture2D enemyRight;
+	Texture2D enemyDead;
 } Sprites;
 
 typedef struct
