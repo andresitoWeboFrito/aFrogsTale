@@ -42,7 +42,7 @@ void addWalls(MapData *mapData)
 
 	// and the middle
 
-	for (size_t j = 1; j < mapData->y; j++)
+	for (size_t j = 1; j < mapData->y - 1; j++)
 	{
 		for (size_t i = 0; i < mapData->x; i++)
 		{
@@ -61,9 +61,9 @@ void addWalls(MapData *mapData)
 	// add the bottom
 	for (size_t i = 0; i < mapData->x; i++)
 	{
-		mapData->map[mapData->y][i] = '#';
+		mapData->map[mapData->y - 1][i] = '#';
 	}
-	mapData->map[mapData->y][mapData->x] = '\0';
+	mapData->map[mapData->y - 1][mapData->x] = '\0';
 }
 
 void saveMap(const MapData *mapData, const char *fileName)
@@ -76,7 +76,7 @@ void saveMap(const MapData *mapData, const char *fileName)
 		return;
 	}
 
-	for (size_t i = 0; i <= mapData->y; i++)
+	for (size_t i = 0; i < mapData->y; i++)
 	{
 		fprintf(file, "%s\n", mapData->map[i]);
 	}
