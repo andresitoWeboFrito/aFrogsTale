@@ -36,3 +36,21 @@ The games reads and loads the map called "default.map" in the maps folder. Feel 
 Ps: Now you can directly load your own game map by passing its path when executing the game like this: ``` ./aFrogsTale "path/to/your/map" ``` If you don't provide any map, the default one will be loaded.
 
 Go and have some fun!
+
+
+## Map Generator
+
+From week's 7 release on there is also a map generator included!
+
+The plan is to be able to generate the maps directly from the main menu of the game (once it exists)
+
+As of now you can find it attached to the release. Its code lives in the `mapGenerator/` folder.
+Go and check it out!
+
+### Executing the map generator
+
+To execute the generator just run the `./mapExecutor <mapWidth> <mapHeight>`. It expects to receive the width and height of the map as arguments.
+
+For a map with width 7 and height 10 it would be then `./mapExecutor 7 10`
+
+The generated map will be called `generated.map`. At the moment it is awfully not playable because it is missing the player, door and coins.
