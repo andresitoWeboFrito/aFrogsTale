@@ -52,7 +52,7 @@ void addWalls(MapData *mapData)
 			}
 			else
 			{
-				mapData->map[j][i] = ' ';
+				addItems(&mapData->map[j][i], &mapData->player, &mapData->enemies, &mapData->coins, &mapData->door);
 			}
 		}
 		mapData->map[j][mapData->x] = '\0';
@@ -82,4 +82,55 @@ void saveMap(const MapData *mapData, const char *fileName)
 	}
 
 	fclose(file);
+}
+
+void addItems(char *tile, Expectation *player, Expectation *enemies, Expectation *coins, Expectation *door)
+{
+	// Have a 30% chance of filling the empty tile
+	int n = rand() % 10;
+
+	if (n < 3)
+	{
+		if (!expectationFulfilled(player))
+		{
+			*tile = 'P';
+			player->currently++;
+		}
+		else if (!expectationFulfilled(door))
+		{
+			*tile = 'D';
+			door->currently++;
+		}
+		else if (!expectationFulfilled(enemies))
+		{
+			*tile = 'E';
+			enemies->currently++;
+		}
+		else if (!expectationFulfilled(coins))
+		{
+			// TODO: think if this could be an else so that we have extra coins?
+			*tile = 'C';
+			coins->currently++;
+		}
+		else
+		{
+			*tile = ' ';
+		}
+	}
+	else
+	{
+		*tile = ' ';
+	}
+}
+
+bool expectationFulfilled(const Expectation *expect)
+{
+	if (expect->currently == expect->expected)
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
 }

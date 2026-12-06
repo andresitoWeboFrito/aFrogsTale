@@ -22,8 +22,18 @@ int main(int argc, char **argv)
 		mapData.map = initMap(mapData.x, mapData.y);
 		if (mapData.map != NULL)
 		{
+			// TODO: move init of expectations to another func (could also be adjusted to difficulty?)
+			mapData.coins.currently = 0;
+			mapData.coins.expected = 3;
+			mapData.door.currently = 0;
+			mapData.door.expected = 1;
+			mapData.enemies.currently = 0;
+			mapData.enemies.expected = 3;
+			mapData.player.currently = 0;
+			mapData.player.expected = 1;
+			
 			addWalls(&mapData);
-			saveMap(&mapData, "generated.map");		
+			saveMap(&mapData, "generated.map");
 		}
 	}
 	return 0;
