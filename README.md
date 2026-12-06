@@ -2,11 +2,11 @@ So lets make a game about some samurai frogs, shouldn't we?
 
 This is the game I'm planing to work for the next few weeks in terra. It is a game about a warrior frog made in c using raylib!
 
-![aFrogsTaleWeek6](readme_imgs/aFrogsTaleWeek6.png)
+![aFrogsTaleWeek7](readme_imgs/aFrogsTaleWeek7.png)
 
 ## Getting the game
 
-You can get the latest release from [here](https://github.com/andresitoWeboFrito/aFrogsTale/releases/tag/week6)
+You can get the latest release from [here](https://github.com/andresitoWeboFrito/aFrogsTale/releases/tag/week7)
 
 ## Compiling
 ### Compiling the raylib library
@@ -53,4 +53,5 @@ To execute the generator just run the `./mapExecutor <mapWidth> <mapHeight>`. It
 
 For a map with width 7 and height 10 it would be then `./mapExecutor 7 10`
 
-The generated map will be called `generated.map`. At the moment it is awfully not playable because it is missing the player, door and coins.
+The generated map will be called `generated.map`. You can play your freshly created map by passing it to the aFrogsTale executable like this: `./aFrogsTale generated.map`
+Have fun! :)
