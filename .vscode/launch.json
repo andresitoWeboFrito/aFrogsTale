@@ -25,6 +25,27 @@
                     "ignoreFailures": true
                 }
             ]
-        }
+        },
+		{
+			"name": "Debug Map Generator",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/mapGenerator/mapGenerator",
+            "args": [ "10", "15"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/mapGenerator",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb",
+            "preLaunchTask": "Compile mapGenerator",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ]
+		}
     ]
 }
