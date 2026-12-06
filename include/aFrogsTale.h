@@ -1,3 +1,6 @@
+#ifndef A_FROGS_TALE_H
+#define A_FROGS_TALE_H
+
 // This going to be programmed using the raylib because apparently is of the easiest thing to do
 #include "raylib.h"
 
@@ -227,3 +230,5 @@ void attackPlayer(Player *player, Enemy *enemy, AnimationInstance *liveAnimation
 void addCoin(CoinsData *coinsData, Position pos);
 void addEnemy(EnemiesData *enemiesData, Position pos);
 void initLiveAnimations(AnimationInstance *liveAnimations);
+
+#endif // A_FROGS_TALE_H
