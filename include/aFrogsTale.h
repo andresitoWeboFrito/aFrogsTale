@@ -66,6 +66,7 @@ typedef struct
 	Texture2D spriteSheet;
 	unsigned int nFrames;
 	unsigned int strikeFrame;
+	bool cyclic;
 } AnimationData;
 
 typedef struct
@@ -84,6 +85,8 @@ typedef struct
 	AnimationData CollectCoin;
 	AnimationData EnemyBasicAttackLeft;
 	AnimationData EnemyBasicAttackRight;
+	AnimationData EnemyIdleLeft;
+	AnimationData EnemyIdleRight;
 } AnimationsDatabase;
 
 typedef struct
@@ -194,7 +197,7 @@ void checkPressedKeys(GameData *game, float *timer);
 /* Functions of utils.c */
 bool isPosEqual(Position pos1, Position pos2);
 bool loadSprite(Texture2D *texture, const char *name);
-bool loadAnimation(AnimationData *animationData, const char *name, unsigned int strikeFrame);
+bool loadAnimation(AnimationData *animationData, const char *name, unsigned int strikeFrame, bool cyclic);
 bool loadAllSpritesAndAnimations(Sprites *sprites, AnimationsDatabase *animations);
 Position calcNewPosition(Position oldPos, Direction direction);
 TileStatus checkTile(Position desiredTile, GameData *game);

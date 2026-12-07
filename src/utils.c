@@ -22,7 +22,7 @@ bool loadSprite(Texture2D *texture, const char *name)
 	return true;
 }
 
-bool loadAnimation(AnimationData *animationData, const char *name, unsigned int strikeFrame)
+bool loadAnimation(AnimationData *animationData, const char *name, unsigned int strikeFrame, bool cyclic)
 {
 	// Build the full path to the file
 	char fullPath[256];
@@ -36,6 +36,7 @@ bool loadAnimation(AnimationData *animationData, const char *name, unsigned int 
 		printf("%sUnable to load the %s sprite sheet!\n%s", TERM_RED, name, TERM_RESET);
 		return false;
 	}
+
 	animationData->nFrames = animationData->spriteSheet.width / SPRITE_SIZE;
 	if (strikeFrame >= animationData->nFrames)
 	{
@@ -46,6 +47,9 @@ bool loadAnimation(AnimationData *animationData, const char *name, unsigned int 
 	{
 		animationData->strikeFrame = strikeFrame;
 	}
+
+	animationData->cyclic = cyclic;
+
 	return true;
 }
 
@@ -74,15 +78,19 @@ bool loadAllSpritesAndAnimations(Sprites *sprites, AnimationsDatabase *animation
 		return false;
 
 	// Animations
-	else if (!loadAnimation(&animations->PlayerBasicAttackRight, "player_attack_right.png", 3))
+	else if (!loadAnimation(&animations->PlayerBasicAttackRight, "player_attack_right.png", 3, false))
 		return false;
-	else if (!loadAnimation(&animations->PlayerBasicAttackLeft, "player_attack_left.png", 3))
+	else if (!loadAnimation(&animations->PlayerBasicAttackLeft, "player_attack_left.png", 3, false))
 		return false;
-	else if (!loadAnimation(&animations->CollectCoin, "collect_coin.png", 0))
+	else if (!loadAnimation(&animations->CollectCoin, "collect_coin.png", 0, false))
 		return false;
-	else if (!loadAnimation(&animations->EnemyBasicAttackLeft, "enemy_attack_left.png", 3))
+	else if (!loadAnimation(&animations->EnemyBasicAttackLeft, "enemy_attack_left.png", 3, false))
 		return false;
-	else if (!loadAnimation(&animations->EnemyBasicAttackRight, "enemy_attack_right.png", 3))
+	else if (!loadAnimation(&animations->EnemyBasicAttackRight, "enemy_attack_right.png", 3, false))
+		return false;
+	else if (!loadAnimation(&animations->EnemyIdleLeft, "enemy_idle_left.png", 0, true))
+		return false;
+	else if (!loadAnimation(&animations->EnemyIdleRight, "enemy_idle_right.png", 0, true))
 		return false;
 	else
 		return true;

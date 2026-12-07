@@ -19,6 +19,11 @@ void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimati
 						anim->callback(anim->owner, game);
 					}
 				}
+				else if (anim->data->cyclic)
+				{
+					// if the animation is cyclic I want to start from the begining
+					anim->actualFrame = 0;
+				}
 				else
 				{
 					anim->live = false;

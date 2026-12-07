@@ -41,6 +41,15 @@ void updateEnemies(GameData *game)
 	for (size_t i = 0; i < game->enemiesData.nEnemies; i++)
 	{
 		Enemy *enemy = &game->enemiesData.enemies[i];
+
+		// handle the idle animation
+		// TODO: i dont knwo if this should be moved to another place
+		if (enemy->alive && enemy->animation == NULL)
+		{
+			enemy->animation = addAnimation(game->liveAnimations, &game->animationsDataBase.EnemyIdleLeft, enemy, NULL);
+		}
+
+		// handle the movement
 		if (enemy->alive && enemy->movementTimer > ENEMY_MOVEMENT_TIMER)
 		{
 			// Check if the player is in "viewing distance"
