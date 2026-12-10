@@ -70,8 +70,8 @@ void updateEnemies(GameData *game)
 
 void attackPlayer(Player *player, Enemy *enemy, AnimationInstance *liveAnimations, const AnimationsDatabase *db)
 {
-	if (enemy->animation == NULL) // TODO: maybe I need a state machine for this to only update when the state is different to attacking
-	{
+	// if (enemy->animation == NULL) // TODO: maybe I need a state machine for this to only update when the state is different to attacking
+	// {
 		if (enemy->dir == Left)
 		{
 			printf("Attacking enemy to the left\n");
@@ -82,5 +82,5 @@ void attackPlayer(Player *player, Enemy *enemy, AnimationInstance *liveAnimation
 			printf("Attacking enemy to the right\n");
 			enemy->animation = addAnimation(liveAnimations, &db->EnemyBasicAttackRight, enemy, onEnemyStrikeFrame);
 		}
-	}
+	// }
 }

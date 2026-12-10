@@ -14,6 +14,10 @@ TODOS:
 	- add main title and ui?
 	- function to update all of the timers
 	- move the update of the game state to somewhere else?
+
+BUGS to fix:
+- When the player is going to be strike to death, the game just ends without knowign why
+- I can not really dodge because the animations happens so fast
 	*/
 
 bool initGame(GameData *game)
