@@ -15,18 +15,18 @@ void addEnemy(EnemiesData *enemiesData, Position pos)
 	if (enemiesData && enemiesData->nEnemies + 1 < MAX_ENEMIES)
 	{
 		// add a new enemy
-		enemiesData->enemies[enemiesData->nEnemies].alive = true;
 		enemiesData->enemies[enemiesData->nEnemies].dir = Left;
 		enemiesData->enemies[enemiesData->nEnemies].pos = pos;
 		enemiesData->enemies[enemiesData->nEnemies].movementTimer = 0;
 		enemiesData->enemies[enemiesData->nEnemies].viewDistance = 3;
 		enemiesData->enemies[enemiesData->nEnemies].animation = NULL;
+		enemiesData->enemies[enemiesData->nEnemies].state = EnemyIdle;
 
 		enemiesData->nEnemies++;
 	}
 	else
 	{
-		// null ptr or maximum number of coins reached
+		// null ptr or maximum number of enemies reached
 		if (enemiesData->nEnemies + 1 >= MAX_ENEMIES)
 			printf("Maximum number of enemies reached!\n");
 		// TODO: make program fail?

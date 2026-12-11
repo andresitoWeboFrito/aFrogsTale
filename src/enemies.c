@@ -42,45 +42,43 @@ void updateEnemies(GameData *game)
 	{
 		Enemy *enemy = &game->enemiesData.enemies[i];
 
-		// handle the idle animation
-		// TODO: i dont knwo if this should be moved to another place
-		if (enemy->alive && enemy->animation == NULL)
+		switch (enemy->state)
 		{
-			enemy->animation = addAnimation(game->liveAnimations, &game->animationsDataBase.EnemyIdleLeft, enemy, NULL);
-		}
-
-		// handle the movement
-		if (enemy->alive && enemy->movementTimer > ENEMY_MOVEMENT_TIMER)
-		{
-			// Check if the player is in "viewing distance"
-			TileStatus nextTile = checkTile(calcNewPosition(enemy->pos, enemy->dir), game);
-
-			if (!nextTile.free && nextTile.item == PlayerEntity)
+		case EnemyIdle:
+			// handle the movement
+			if (enemy->movementTimer > ENEMY_MOVEMENT_TIMER)
 			{
-				attackPlayer(&game->player, enemy, game->liveAnimations, &game->animationsDataBase);
+				// Check if the player is in "viewing distance"
+				TileStatus nextTile = checkTile(calcNewPosition(enemy->pos, enemy->dir), game);
+
+				if (!nextTile.free && nextTile.item == PlayerEntity)
+				{
+					//attackPlayer(&game->player, enemy, game->liveAnimations, &game->animationsDataBase);
+					// change state to attack 
+					// TODO: where do I change the animation?
+				}
+				else if (calcDistance(game->player.pos, enemy->pos) <= enemy->viewDistance) 
+				// TODO: should this be splitted in the change of state and actions in betwen each state
+				{
+					calcNewEnemyPos(game->player.pos, enemy, game); 
+				}
+				// reset timer
+				enemy->movementTimer = 0;
 			}
-			else if (calcDistance(game->player.pos, enemy->pos) <= enemy->viewDistance)
+			if (enemy->lives == 0) // TODO: change to int so it doesn"t underflows?
 			{
-				calcNewEnemyPos(game->player.pos, enemy, game);
+				enemy->state = EnemyDead;
 			}
-			enemy->movementTimer = 0;
+			break;
+		case EnemyAttacking:
+		// add the animation and attack event here?
+		// and stay untill the animation is completed?
+			break;
+		case EnemyDead:
+		// once dead stay dead. Play the dead sprite (or animation in case I do it in the future)
+			break;
+		default:
+			break;
 		}
 	}
-}
-
-void attackPlayer(Player *player, Enemy *enemy, AnimationInstance *liveAnimations, const AnimationsDatabase *db)
-{
-	// if (enemy->animation == NULL) // TODO: maybe I need a state machine for this to only update when the state is different to attacking
-	// {
-		if (enemy->dir == Left)
-		{
-			printf("Attacking enemy to the left\n");
-			enemy->animation = addAnimation(liveAnimations, &db->EnemyBasicAttackLeft, enemy, onEnemyStrikeFrame);
-		}
-		else
-		{
-			printf("Attacking enemy to the right\n");
-			enemy->animation = addAnimation(liveAnimations, &db->EnemyBasicAttackRight, enemy, onEnemyStrikeFrame);
-		}
-	// }
 }

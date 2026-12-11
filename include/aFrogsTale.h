@@ -54,6 +54,13 @@ typedef enum
 	None
 } Item;
 
+typedef enum
+{
+	EnemyIdle,
+	EnemyDead,
+	EnemyAttacking
+} EnemyState;
+
 // structs
 typedef struct
 {
@@ -124,7 +131,8 @@ typedef struct
 	float movementTimer;
 	unsigned int viewDistance;
 	const AnimationInstance *animation;
-	bool alive;
+	EnemyState state;
+	unsigned int lives;
 } Enemy;
 
 typedef struct
@@ -227,7 +235,6 @@ void resetFinishedAnimations(Player *player, CoinsData *coinsData, EnemiesData *
 /* Functions of enemies.c */
 void updateEnemies(GameData *game);
 void calcNewEnemyPos(Position playerPos, Enemy *enemy, GameData *game);
-void attackPlayer(Player *player, Enemy *enemy, AnimationInstance *liveAnimations, const AnimationsDatabase *db);
 
 /* Fucntions of init.c */
 void addCoin(CoinsData *coinsData, Position pos);
