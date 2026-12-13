@@ -4,8 +4,8 @@ void initLiveAnimations(AnimationInstance *liveAnimations)
 {
 	for (size_t i = 0; i < MAX_ANIMATIONS; i++)
 	{
-		liveAnimations[i].live = false;
-		liveAnimations[i].actualFrame = 0;
+		liveAnimations[i].playing = false;
+		liveAnimations[i].currentFrame = 0;
 		liveAnimations[i].data = NULL;
 	}
 }

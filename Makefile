@@ -12,7 +12,7 @@ SRC = 	src/main.c \
 		src/combat.c  \
 		src/collisions.c \
 		src/animations.c \
-		src/animations_utils.c \
+		src/animation_utils.c \
 		src/enemies.c \
 		src/init.c 
 

@@ -44,13 +44,13 @@ void updateEnemies(GameData *game)
 
 		// state check, DELETE THIS
 		if (enemy->state == EnemyIdle)
-			printf("enemy n: %lu, State: IDLE ", i);
+			printf("enemy n: %lu, State: IDLE \n", i);
 		else if (enemy->state == EnemyAttacking)
-			printf("enemy n: %lu, State: ATTACK ", i);
+			printf("enemy n: %lu, State: ATTACK \n", i);
 		else
-			printf("enemy n: %lu, State: DEAD ", i);
+			printf("enemy n: %lu, State: DEAD \n", i);
 
-		switch (enemy->state)
+			switch (enemy->state)
 		{
 		case EnemyIdle:
 			// handle the movement
@@ -95,4 +95,15 @@ void updateEnemies(GameData *game)
 			break;
 		}
 	}
+}
+
+
+void changeState(Enemy *enemy, EnemyState newState)
+{
+	enemy->state = newState;
+
+	//restart the animation?
+	enemy->animation->animationTimer = 0;
+	enemy->animation->currentFrame = 0;
+	enemy->animation->
 }

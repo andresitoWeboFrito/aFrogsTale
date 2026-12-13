@@ -7,26 +7,26 @@ void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimati
 		for (size_t i = 0; i < MAX_ANIMATIONS; i++)
 		{
 			AnimationInstance *anim = &liveAnimations[i];
-			if (anim->live)
+			if (anim->playing)
 			{
 				// I'm checking for every place in the array because a shorter animation can end early
 				// and mark the end of the array if  I'm just checking up untill some place has the live flag to false.
-				if (anim->actualFrame < (anim->data->nFrames - 1))
+				if (anim->currentFrame < (anim->data->nFrames - 1))
 				{
-					anim->actualFrame++;
-					if (anim->actualFrame == anim->data->strikeFrame && anim->callback)
+					anim->currentFrame++;
+					if (anim->currentFrame == anim->data->eventFrame && anim->callback)
 					{
-						anim->callback(anim->owner, game);
+						//anim->callback(anim->owner, game);
 					}
 				}
-				else if (anim->data->cyclic)
+				else if (anim->data->loop)
 				{
 					// if the animation is cyclic I want to start from the begining
-					anim->actualFrame = 0;
+					anim->currentFrame = 0;
 				}
 				else
 				{
-					anim->live = false;
+					anim->playing = false;
 					// TODO: now I can reset the owner directly here !
 				}
 			}
@@ -40,7 +40,7 @@ const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const A
 	size_t i = 0;
 	AnimationInstance *animPtr = NULL;
 
-	while (i < MAX_ANIMATIONS && liveAnimations[i].live != false)
+	while (i < MAX_ANIMATIONS && liveAnimations[i].playing != false)
 	{
 		++i;
 	}
@@ -53,18 +53,18 @@ const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const A
 	if (newAnimationData != NULL)
 	{
 		animPtr = &liveAnimations[i];
-		animPtr->actualFrame = 0;
-		animPtr->live = true;
+		animPtr->currentFrame = 0;
+		animPtr->playing = true;
 		animPtr->data = newAnimationData;
 		animPtr->callback = callback;
-		animPtr->owner = owner;
+		//animPtr->owner = owner;
 	}
 	return animPtr;
 }
 
 void resetFinishedAnimations(Player *player, CoinsData *coinsData, EnemiesData *enemiesData)
 {
-	if (player->animation && !player->animation->live)
+	if (player->animation && !player->animation->playing)
 	{
 		player->animation = NULL;
 	}
@@ -72,7 +72,7 @@ void resetFinishedAnimations(Player *player, CoinsData *coinsData, EnemiesData *
 	for (size_t i = 0; i < coinsData->nCoins; i++)
 	{
 		Coin *coin = &coinsData->coins[i];
-		if (coin->animation && !coin->animation->live)
+		if (coin->animation && !coin->animation->playing)
 		{
 			coin->animation = NULL;
 		}
@@ -81,7 +81,7 @@ void resetFinishedAnimations(Player *player, CoinsData *coinsData, EnemiesData *
 	for (size_t i = 0; i < enemiesData->nEnemies; i++)
 	{
 		Enemy *enemy = &enemiesData->enemies[i];
-		if (enemy->animation && !enemy->animation->live)
+		if (enemy->animation && !enemy->animation->playing)
 		{
 			enemy->animation = NULL;
 		}
