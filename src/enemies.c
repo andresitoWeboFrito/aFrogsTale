@@ -42,14 +42,6 @@ void updateEnemies(GameData *game)
 	{
 		Enemy *enemy = &game->enemiesData.enemies[i];
 
-		// state check, DELETE THIS
-		if (enemy->state == EnemyIdle)
-			printf("enemy n: %lu, State: IDLE \n", i);
-		else if (enemy->state == EnemyAttacking)
-			printf("enemy n: %lu, State: ATTACK \n", i);
-		else
-			printf("enemy n: %lu, State: DEAD \n", i);
-
 		switch (enemy->state)
 		{
 		case EnemyIdle:
@@ -62,29 +54,34 @@ void updateEnemies(GameData *game)
 				if (!nextTile.free && nextTile.item == PlayerEntity)
 				{
 					// attackPlayer(&game->player, enemy, game->liveAnimations, &game->animationsDataBase);
-					//  change state to attack
-					enemy->state = EnemyAttacking; // todo> I need a better switch of state?
-												   //  TODO: where do I change the animation?
+					printf("Enemy %lu, Idle->Attack\n", i);
+					changeState(enemy, EnemyAttacking);
 				}
 				else if (calcDistance(game->player.pos, enemy->pos) <= enemy->viewDistance)
-				// TODO: should this be splitted in the change of state and actions in betwen each state
 				{
 					calcNewEnemyPos(game->player.pos, enemy, game);
 				}
 				// reset timer
 				enemy->movementTimer = 0;
 			}
-			if (enemy->lives == 0) // TODO: change to int so it doesn"t underflows?
+			if (enemy->lives <= 0)
 			{
-				enemy->state = EnemyDead;
+				printf("Enemy %lu, Idle->Dead\n", i);
+				changeState(enemy, EnemyDead);
 			}
 			break;
 		case EnemyAttacking:
 			// add the animation and attack event here?
 			// and stay untill the animation is completed?
-			if (enemy->lives == 0) // TODO: change to int so it doesn"t underflows
+			if (enemy->lives <= 0)
 			{
-				enemy->state = EnemyDead;
+				printf("Enemy %lu, Attacking->Dead\n", i);
+				changeState(enemy, EnemyDead);
+			}
+			else if (!enemy->animation.playing)
+			{
+				printf("Enemy %lu, Attacking->Idle\n", i);
+				changeState(enemy, EnemyIdle);
 			}
 
 			break;
@@ -94,6 +91,8 @@ void updateEnemies(GameData *game)
 		default:
 			break;
 		}
+		// update the animation data to be the one of the correct animation
+		setCorrectAnimation(enemy, &game->animationsDataBase);
 	}
 }
 
@@ -103,5 +102,34 @@ void changeState(Enemy *enemy, EnemyState newState)
 	// restart the animation?
 	enemy->animation.timer = 0;
 	enemy->animation.currentFrame = 0;
-	// TODO: do I also change here the animData?
+	if (newState == EnemyIdle || newState == EnemyAttacking)
+	{
+		enemy->animation.playing = true;
+	}
+	else // dead
+	{
+		enemy->animation.playing = true;
+	}
+}
+
+void setCorrectAnimation(Enemy *enemy, const AnimationsDatabase *db)
+{
+	// TODO: maybe move this outisde, before the updateAllAnimations call?
+	// TODO check this because maybe now the enemies can now turn on mid attack
+	if (enemy->state == EnemyIdle && enemy->dir == Left)
+	{
+		enemy->animation.data = &db->EnemyIdleLeft;
+	}
+	else if (enemy->state == EnemyIdle && enemy->dir == Right)
+	{
+		enemy->animation.data = &db->EnemyIdleRight;
+	}
+	else if (enemy->state == EnemyAttacking && enemy->dir == Left)
+	{
+		enemy->animation.data = &db->EnemyBasicAttackLeft;
+	}
+	else
+	{
+		enemy->animation.data = &db->EnemyBasicAttackRight;
+	}
 }

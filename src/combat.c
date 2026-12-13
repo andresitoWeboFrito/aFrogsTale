@@ -5,11 +5,11 @@ void playerAttack(Player *player, AnimationInstance *liveAnimations, const Anima
 {
 	if (player->lookDir == Right)
 	{
-		//player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackRight, player, onPlayerStrikeFrame);
+		// player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackRight, player, onPlayerStrikeFrame);
 	}
 	else
 	{
-		//player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackLeft, player, onPlayerStrikeFrame);
+		// player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackLeft, player, onPlayerStrikeFrame);
 	}
 }
 Enemy *findAttackedEnemy(Position playerPos, Direction attackDir, EnemiesData *enemiesData)

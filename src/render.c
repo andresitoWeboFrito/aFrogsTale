@@ -74,17 +74,19 @@ void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites)
 	{
 		const Enemy *enemy = &enemiesData->enemies[i];
 
-		if (enemy->state != EnemyDead)
+		if (enemy->state == EnemyDead)
 		{
-			if (enemy->animation.playing)
-				renderAnimation(&enemy->animation, enemy->pos);
-			else if (enemy->dir == Left)
-				DrawTexture(sprites->enemyLeft, enemy->pos.x * SPRITE_SIZE, enemy->pos.y * SPRITE_SIZE, WHITE);
-			else
-				DrawTexture(sprites->enemyRight, enemy->pos.x * SPRITE_SIZE, enemy->pos.y * SPRITE_SIZE, WHITE);
+			DrawTexture(sprites->enemyDead, enemy->pos.x * SPRITE_SIZE, enemy->pos.y * SPRITE_SIZE, WHITE);
+		}
+		else if (enemy->animation.playing)
+		{
+			renderAnimation(&enemy->animation, enemy->pos);
 		}
 		else
-			DrawTexture(sprites->enemyDead, enemy->pos.x * SPRITE_SIZE, enemy->pos.y * SPRITE_SIZE, WHITE);
+		{
+			// DELETE this is just debug!
+			printf("%sTrying to display animation for enemy, but animation.playing is false!%s", TERM_RED, TERM_RESET);
+		}
 	}
 }
 

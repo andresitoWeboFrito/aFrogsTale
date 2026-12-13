@@ -79,7 +79,7 @@ typedef struct
 
 typedef struct
 {
-	const AnimationData *data;
+	AnimationData *data;
 	unsigned int currentFrame;
 	float timer;
 	EventCallback callback;
@@ -133,7 +133,7 @@ typedef struct
 	unsigned int viewDistance;
 	AnimationInstance animation;
 	EnemyState state;
-	unsigned int lives;
+	int lives;
 	// TODO: add a pointer to the posible animations?
 } Enemy;
 
@@ -234,6 +234,8 @@ void updateAnimation(AnimationInstance *anim, float deltaTime);
 /* Functions of enemies.c */
 void updateEnemies(GameData *game);
 void calcNewEnemyPos(Position playerPos, Enemy *enemy, GameData *game);
+void changeState(Enemy *enemy, EnemyState newState);
+void setCorrectAnimation(Enemy *enemy, const AnimationsDatabase *db);
 
 /* Fucntions of init.c */
 void initAnimation(AnimationInstance *animation, AnimationData *animData, EventCallback callback);

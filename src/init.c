@@ -25,7 +25,7 @@ void addEnemy(EnemiesData *enemiesData, Position pos, AnimationsDatabase *animat
 		enemy->viewDistance = 3;
 		initAnimation(&enemy->animation, &animationDB->EnemyIdleLeft, NULL); // TODO: change to use the calback once I have the animations working
 		enemy->state = EnemyIdle;
-
+		enemy->lives = 1;
 		enemiesData->nEnemies++;
 	}
 	else

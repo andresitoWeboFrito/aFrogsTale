@@ -29,6 +29,11 @@ void checkPressedKeys(GameData *game, float *timer)
 		}
 	}
 
-	//if (IsKeyPressed(KEY_SPACE))
-		//playerAttack(&game->player, game->liveAnimations, &game->animationsDataBase);
+	if (IsKeyPressed(KEY_SPACE))
+	{
+		// this is a TEMPORAL fix while Im finishing the change to use state machines on things
+		onPlayerStrikeFrame(&game->player, game);
+
+		// playerAttack(&game->player, game->liveAnimations, &game->animationsDataBase);
+	}
 }

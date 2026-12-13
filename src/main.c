@@ -2,8 +2,6 @@
 
 /*
 TODOS:
-	- sync enemy with attack animation
-	- add more animations (collecting coins, door opening, etc)
 	- create a relevant utils for each "function" (i.e. animation utils, enemies utils, map utils and so)
 	- improve combat (more life points for enemies, different attacks, enemies attack back...)
 	- add map generator
@@ -14,7 +12,7 @@ TODOS:
 	- add main title and ui?
 	- function to update all of the timers
 	- move the update of the game state to somewhere else?
-
+	- add a pointer to each entity (player, enemy, coins, etc) with the possible animations (database like)
 BUGS to fix:
 - When the player is going to be strike to death, the game just ends without knowign why
 - I can not really dodge because the animations happens so fast
