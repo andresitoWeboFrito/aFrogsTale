@@ -50,7 +50,7 @@ void updateEnemies(GameData *game)
 		else
 			printf("enemy n: %lu, State: DEAD \n", i);
 
-			switch (enemy->state)
+		switch (enemy->state)
 		{
 		case EnemyIdle:
 			// handle the movement
@@ -97,13 +97,11 @@ void updateEnemies(GameData *game)
 	}
 }
 
-
 void changeState(Enemy *enemy, EnemyState newState)
 {
 	enemy->state = newState;
-
-	//restart the animation?
-	enemy->animation->animationTimer = 0;
-	enemy->animation->currentFrame = 0;
-	enemy->animation->
+	// restart the animation?
+	enemy->animation.timer = 0;
+	enemy->animation.currentFrame = 0;
+	// TODO: do I also change here the animData?
 }

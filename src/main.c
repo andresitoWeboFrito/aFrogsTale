@@ -29,13 +29,12 @@ bool initGame(GameData *game)
 
 	game->player.lookDir = Right;
 	game->player.lives = 3;
-	game->player.animation = NULL;
+	initAnimation(&game->player.animation, NULL, NULL); // TODO: change to use the callback once it is working
 	game->coinsData.nCoins = 0;
 	game->enemiesData.nEnemies = 0;
 	game->door.isOpen = false;
 	game->state = Playing;
 	game->score = 0;
-	initLiveAnimations(game->liveAnimations);
 
 	if (!checkMap(game->map))
 		return false;
@@ -109,10 +108,9 @@ int main(int argc, char **argv)
 		EndDrawing();
 
 		// update the animation frames
-		updateAnimations(&frameCounter, game.liveAnimations, &game);
-		resetFinishedAnimations(&game.player, &game.coinsData, &game.enemiesData);
-		// update the frame counter
-		++frameCounter;
+		updateAllAnimations(GetFrameTime(), &game);
+		//	resetFinishedAnimations(&game.player, &game.coinsData, &game.enemiesData);
+
 		// update the game state
 		updateGameState(&game);
 	}

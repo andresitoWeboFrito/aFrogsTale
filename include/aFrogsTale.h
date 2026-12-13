@@ -14,7 +14,6 @@
 #define SPRITE_SIZE 64
 #define MAX_COINS 100 // TODO: all of these should use dinamyc memory instead?
 #define MAX_ENEMIES 100
-#define MAX_ANIMATIONS 100
 #define MOVEMENT_TIMER 0.2f
 #define GAME_SPEED 60
 #define ANIMATION_SPEED 12
@@ -82,7 +81,7 @@ typedef struct
 {
 	const AnimationData *data;
 	unsigned int currentFrame;
-	float animationTimer;
+	float timer;
 	EventCallback callback;
 	bool playing;
 } AnimationInstance;
@@ -115,7 +114,7 @@ typedef struct
 typedef struct
 {
 	Position pos;
-	const AnimationInstance *animation;
+	AnimationInstance animation;
 	bool collected;
 } Coin;
 
@@ -132,9 +131,10 @@ typedef struct
 	Direction dir;
 	float movementTimer;
 	unsigned int viewDistance;
-	const AnimationInstance *animation;
+	AnimationInstance animation;
 	EnemyState state;
 	unsigned int lives;
+	// TODO: add a pointer to the posible animations?
 } Enemy;
 
 typedef struct
@@ -148,7 +148,7 @@ typedef struct
 	Position pos;
 	Direction lookDir;
 	unsigned int lives;
-	const AnimationInstance *animation;
+	AnimationInstance animation;
 } Player;
 
 typedef struct
@@ -178,12 +178,11 @@ typedef struct
 	EnemiesData enemiesData;
 	size_t score;
 	DoorInfo door;
-	AnimationInstance liveAnimations[MAX_ANIMATIONS];
 } GameData;
 
 /* Functons of animation_utils.c */
 bool loadSprite(Texture2D *texture, const char *name);
-bool loadAnimation(AnimationData *animationData, const char *name, float frameTime,  int eventFrame, bool loop);
+bool loadAnimation(AnimationData *animationData, const char *name, float frameTime, int eventFrame, bool loop);
 bool loadAllSpritesAndAnimations(Sprites *sprites, AnimationsDatabase *animations);
 
 /* Functions of map.c */
@@ -229,20 +228,16 @@ bool isCollidingWithEnemies(Position playerPos, const EnemiesData *enemiesData);
 void checkMovementCollisions(GameData *game, Direction playerDir);
 
 /* Functions of animations.c */
-// void bumpIntoEnemy(const Player *player, Position enemyPosition, const Sprites *sprites);
-void updatePlayerAnimation(Player *player);
-void updateOtherAnimations(CoinsData *coinsData);
-const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData, const void *owner, EventCallback callback);
-void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimations, GameData *game);
-void resetFinishedAnimations(Player *player, CoinsData *coinsData, EnemiesData *enemiesData);
+void updateAllAnimations(float deltaTime, GameData *game);
+void updateAnimation(AnimationInstance *anim, float deltaTime);
 
 /* Functions of enemies.c */
 void updateEnemies(GameData *game);
 void calcNewEnemyPos(Position playerPos, Enemy *enemy, GameData *game);
 
 /* Fucntions of init.c */
+void initAnimation(AnimationInstance *animation, AnimationData *animData, EventCallback callback);
+void addEnemy(EnemiesData *enemiesData, Position pos, AnimationsDatabase *animationDB);
 void addCoin(CoinsData *coinsData, Position pos);
-void addEnemy(EnemiesData *enemiesData, Position pos);
-void initLiveAnimations(AnimationInstance *liveAnimations);
 
 #endif // A_FROGS_TALE_H

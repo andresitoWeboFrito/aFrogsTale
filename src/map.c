@@ -129,7 +129,7 @@ void parseMap(GameData *game)
 			else if (game->map[y][x] == 'E')
 			{
 				// add an enemy to the array
-				addEnemy(&game->enemiesData, (Position){.x = x, .y = y});
+				addEnemy(&game->enemiesData, (Position){.x = x, .y = y}, &game->animationsDataBase);
 			}
 		}
 	}

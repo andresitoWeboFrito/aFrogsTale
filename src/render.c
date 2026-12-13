@@ -34,9 +34,9 @@ void renderAnimation(const AnimationInstance *animation, Position pos)
 // TODO: reset the animation to null once it has finished?
 void renderPlayer(Player *player, Sprites *sprites)
 {
-	if (player->animation && player->animation->playing)
+	if (player->animation.playing)
 	{
-		renderAnimation(player->animation, player->pos);
+		renderAnimation(&player->animation, player->pos);
 	}
 	else if (player->lookDir == Right)
 		DrawTexture(sprites->playerRight, player->pos.x * SPRITE_SIZE, player->pos.y * SPRITE_SIZE, WHITE);
@@ -53,9 +53,9 @@ void renderCoins(CoinsData *coinsData, const Texture2D *coinSprite)
 		{
 			DrawTexture(*coinSprite, coin->pos.x * SPRITE_SIZE, coin->pos.y * SPRITE_SIZE, WHITE);
 		}
-		else if (coin->animation && coin->animation->playing)
+		else if (coin->animation.playing)
 		{
-			renderAnimation(coin->animation, coin->pos);
+			renderAnimation(&coin->animation, coin->pos);
 		}
 	}
 }
@@ -76,8 +76,8 @@ void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites)
 
 		if (enemy->state != EnemyDead)
 		{
-			if (enemy->animation && enemy->animation->playing)
-				renderAnimation(enemy->animation, enemy->pos);
+			if (enemy->animation.playing)
+				renderAnimation(&enemy->animation, enemy->pos);
 			else if (enemy->dir == Left)
 				DrawTexture(sprites->enemyLeft, enemy->pos.x * SPRITE_SIZE, enemy->pos.y * SPRITE_SIZE, WHITE);
 			else

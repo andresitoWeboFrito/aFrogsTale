@@ -1,26 +1,30 @@
 #include "aFrogsTale.h"
 
-void initLiveAnimations(AnimationInstance *liveAnimations)
+void initAnimation(AnimationInstance *animation, AnimationData *animData, EventCallback callback)
 {
-	for (size_t i = 0; i < MAX_ANIMATIONS; i++)
-	{
-		liveAnimations[i].playing = false;
-		liveAnimations[i].currentFrame = 0;
-		liveAnimations[i].data = NULL;
-	}
+	animation->data = animData;
+	animation->currentFrame = 0;
+	animation->timer = 0;
+	animation->callback = callback;
+	if (animData)
+		animation->playing = true;
+	else
+		animation->playing = false;
 }
 
-void addEnemy(EnemiesData *enemiesData, Position pos)
+void addEnemy(EnemiesData *enemiesData, Position pos, AnimationsDatabase *animationDB)
 {
 	if (enemiesData && enemiesData->nEnemies + 1 < MAX_ENEMIES)
 	{
+		Enemy *enemy = &enemiesData->enemies[enemiesData->nEnemies];
+
 		// add a new enemy
-		enemiesData->enemies[enemiesData->nEnemies].dir = Left;
-		enemiesData->enemies[enemiesData->nEnemies].pos = pos;
-		enemiesData->enemies[enemiesData->nEnemies].movementTimer = 0;
-		enemiesData->enemies[enemiesData->nEnemies].viewDistance = 3;
-		enemiesData->enemies[enemiesData->nEnemies].animation = NULL;
-		enemiesData->enemies[enemiesData->nEnemies].state = EnemyIdle;
+		enemy->pos = pos;
+		enemy->dir = Left;
+		enemy->movementTimer = 0;
+		enemy->viewDistance = 3;
+		initAnimation(&enemy->animation, &animationDB->EnemyIdleLeft, NULL); // TODO: change to use the calback once I have the animations working
+		enemy->state = EnemyIdle;
 
 		enemiesData->nEnemies++;
 	}
@@ -37,10 +41,12 @@ void addCoin(CoinsData *coinsData, Position pos)
 {
 	if (coinsData && coinsData->nCoins + 1 < MAX_COINS)
 	{
+		Coin *coin = &coinsData->coins[coinsData->nCoins];
+
 		// add a new coin
-		coinsData->coins[coinsData->nCoins].pos = pos;
-		coinsData->coins[coinsData->nCoins].collected = false;
-		coinsData->coins[coinsData->nCoins].animation = NULL;
+		coin->pos = pos;
+		coin->collected = false;
+		initAnimation(&coin->animation, NULL, NULL);
 		coinsData->nCoins++;
 	}
 	else

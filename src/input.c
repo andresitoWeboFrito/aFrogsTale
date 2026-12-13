@@ -29,6 +29,6 @@ void checkPressedKeys(GameData *game, float *timer)
 		}
 	}
 
-	if (IsKeyPressed(KEY_SPACE))
-		playerAttack(&game->player, game->liveAnimations, &game->animationsDataBase);
+	//if (IsKeyPressed(KEY_SPACE))
+		//playerAttack(&game->player, game->liveAnimations, &game->animationsDataBase);
 }
