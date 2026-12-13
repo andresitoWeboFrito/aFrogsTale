@@ -21,7 +21,7 @@ bool isCollidingWithEnemies(Position playerPos, const EnemiesData *enemiesData)
 	{
 		const Enemy *enemy = &enemiesData->enemies[i];
 
-		if (enemy->alive && isPosEqual(enemy->pos, playerPos))
+		if (enemy->state != EnemyDead && isPosEqual(enemy->pos, playerPos))
 		{
 			return true;
 		}

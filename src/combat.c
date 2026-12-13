@@ -20,7 +20,7 @@ Enemy *findAttackedEnemy(Position playerPos, Direction attackDir, EnemiesData *e
 	for (size_t i = 0; i < enemiesData->nEnemies; i++)
 	{
 		Enemy *enemy = &enemiesData->enemies[i];
-		if (isPosEqual(enemy->pos, attackedTile) && enemy->alive)
+		if (isPosEqual(enemy->pos, attackedTile) && enemy->state != EnemyDead)
 		{
 			attackedEnemy = enemy;
 			return attackedEnemy;
@@ -40,7 +40,7 @@ void onPlayerStrikeFrame(const void *owner, void *gameData)
 	if (!attackedTile.free && attackedTile.item == EnemyEntity)
 	{
 		Enemy *attackedEnemy = (Enemy *)attackedTile.itemPtr;
-		attackedEnemy->alive = false;
+		attackedEnemy->lives--; // TODO: this should be enemy lives - 1
 		game->score = game->score + 100;
 	}
 }

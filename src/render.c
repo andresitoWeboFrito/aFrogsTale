@@ -25,7 +25,7 @@ void renderAnimation(const AnimationInstance *animation, Position pos)
 	Rectangle frameRectangle = {0.0f, 0.0f, (float)animation->data->spriteSheet.width / animation->data->nFrames, SPRITE_SIZE};
 
 	// Move the rectangle to the current frame from the animation
-	frameRectangle.x = SPRITE_SIZE * animation->actualFrame;
+	frameRectangle.x = SPRITE_SIZE * animation->currentFrame;
 
 	Vector2 posVector = {.x = pos.x * SPRITE_SIZE, .y = pos.y * SPRITE_SIZE};
 	DrawTextureRec(animation->data->spriteSheet, frameRectangle, posVector, WHITE);
@@ -34,7 +34,7 @@ void renderAnimation(const AnimationInstance *animation, Position pos)
 // TODO: reset the animation to null once it has finished?
 void renderPlayer(Player *player, Sprites *sprites)
 {
-	if (player->animation && player->animation->live)
+	if (player->animation && player->animation->playing)
 	{
 		renderAnimation(player->animation, player->pos);
 	}
@@ -53,7 +53,7 @@ void renderCoins(CoinsData *coinsData, const Texture2D *coinSprite)
 		{
 			DrawTexture(*coinSprite, coin->pos.x * SPRITE_SIZE, coin->pos.y * SPRITE_SIZE, WHITE);
 		}
-		else if (coin->animation && coin->animation->live)
+		else if (coin->animation && coin->animation->playing)
 		{
 			renderAnimation(coin->animation, coin->pos);
 		}
@@ -74,9 +74,9 @@ void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites)
 	{
 		const Enemy *enemy = &enemiesData->enemies[i];
 
-		if (enemy->alive)
+		if (enemy->state != EnemyDead)
 		{
-			if (enemy->animation && enemy->animation->live)
+			if (enemy->animation && enemy->animation->playing)
 				renderAnimation(enemy->animation, enemy->pos);
 			else if (enemy->dir == Left)
 				DrawTexture(sprites->enemyLeft, enemy->pos.x * SPRITE_SIZE, enemy->pos.y * SPRITE_SIZE, WHITE);

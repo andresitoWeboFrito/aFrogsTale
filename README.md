@@ -26,7 +26,7 @@ The following commands are available:
 
 The game can be played by launching the linux executable with ```./aFrogsTale ```
 - Use WASD keys to move our samurai frog.
-- Use the F key to attack to the enemies.
+- Use the Space key to attack at the enemies.
 - Enemyes hurt you if you touch them, be careful!
 - Close the game by pressing Esc or the 'x' button on the window
 - Collect all the coins and head to the door to win the game!

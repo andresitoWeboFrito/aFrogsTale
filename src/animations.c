@@ -35,7 +35,7 @@ void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimati
 	}
 }
 
-const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData, const void *owner, onStrikeCallback callback)
+const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData, const void *owner, EventCallback callback)
 {
 	size_t i = 0;
 	AnimationInstance *animPtr = NULL;

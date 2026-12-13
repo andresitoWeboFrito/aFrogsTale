@@ -19,7 +19,6 @@ BUGS to fix:
 - When the player is going to be strike to death, the game just ends without knowign why
 - I can not really dodge because the animations happens so fast
 */
-
 bool initGame(GameData *game)
 {
 	game->map = loadMap(game->mapPath);
@@ -67,7 +66,6 @@ void updateGameState(GameData *game)
 		game->state = Playing;
 	}
 }
-
 int main(int argc, char **argv)
 {
 	GameData game;

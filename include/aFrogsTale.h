@@ -18,7 +18,8 @@
 #define MOVEMENT_TIMER 0.2f
 #define GAME_SPEED 60
 #define ANIMATION_SPEED 12
-#define ENEMY_MOVEMENT_TIMER 1.5f // this is one movement every second
+#define ENEMY_MOVEMENT_TIMER 1.5f // this is one movement every 1,5 seconds
+#define DEFAULT_FRAME_TIME 0.2f
 
 // escape codes for printf
 #define TERM_GREEN "\033[32m"
@@ -26,7 +27,7 @@
 #define TERM_YELLOW "\033[33m"
 #define TERM_RESET "\033[0m"
 
-typedef void (*onStrikeCallback)(const void *, void *);
+typedef void (*EventCallback)(const void *, void *);
 
 // enums
 typedef enum
@@ -72,17 +73,18 @@ typedef struct
 {
 	Texture2D spriteSheet;
 	unsigned int nFrames;
-	unsigned int strikeFrame;
-	bool cyclic;
+	float frameTime;
+	int eventFrame;
+	bool loop; // Since I'm going to couple the animations to the state. I dont know if I need a loop flag, or just to loop the state
 } AnimationData;
 
 typedef struct
 {
 	const AnimationData *data;
-	unsigned int actualFrame;
-	const void *owner;
-	onStrikeCallback callback;
-	bool live;
+	unsigned int currentFrame;
+	float animationTimer;
+	EventCallback callback;
+	bool playing;
 } AnimationInstance;
 
 typedef struct
@@ -179,6 +181,11 @@ typedef struct
 	AnimationInstance liveAnimations[MAX_ANIMATIONS];
 } GameData;
 
+/* Functons of animation_utils.c */
+bool loadSprite(Texture2D *texture, const char *name);
+bool loadAnimation(AnimationData *animationData, const char *name, float frameTime,  int eventFrame, bool loop);
+bool loadAllSpritesAndAnimations(Sprites *sprites, AnimationsDatabase *animations);
+
 /* Functions of map.c */
 
 char **reallocMap(char **oldMap);
@@ -204,9 +211,6 @@ void checkPressedKeys(GameData *game, float *timer);
 
 /* Functions of utils.c */
 bool isPosEqual(Position pos1, Position pos2);
-bool loadSprite(Texture2D *texture, const char *name);
-bool loadAnimation(AnimationData *animationData, const char *name, unsigned int strikeFrame, bool cyclic);
-bool loadAllSpritesAndAnimations(Sprites *sprites, AnimationsDatabase *animations);
 Position calcNewPosition(Position oldPos, Direction direction);
 TileStatus checkTile(Position desiredTile, GameData *game);
 void updateTimers(Player *player, EnemiesData *enemiesData);
@@ -228,7 +232,7 @@ void checkMovementCollisions(GameData *game, Direction playerDir);
 // void bumpIntoEnemy(const Player *player, Position enemyPosition, const Sprites *sprites);
 void updatePlayerAnimation(Player *player);
 void updateOtherAnimations(CoinsData *coinsData);
-const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData, const void *owner, onStrikeCallback callback);
+const AnimationInstance *addAnimation(AnimationInstance *liveAnimations, const AnimationData *newAnimationData, const void *owner, EventCallback callback);
 void updateAnimations(unsigned int *frameCounter, AnimationInstance *liveAnimations, GameData *game);
 void resetFinishedAnimations(Player *player, CoinsData *coinsData, EnemiesData *enemiesData);
 

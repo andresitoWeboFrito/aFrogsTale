@@ -42,6 +42,14 @@ void updateEnemies(GameData *game)
 	{
 		Enemy *enemy = &game->enemiesData.enemies[i];
 
+		// state check, DELETE THIS
+		if (enemy->state == EnemyIdle)
+			printf("enemy n: %lu, State: IDLE ", i);
+		else if (enemy->state == EnemyAttacking)
+			printf("enemy n: %lu, State: ATTACK ", i);
+		else
+			printf("enemy n: %lu, State: DEAD ", i);
+
 		switch (enemy->state)
 		{
 		case EnemyIdle:
@@ -53,14 +61,15 @@ void updateEnemies(GameData *game)
 
 				if (!nextTile.free && nextTile.item == PlayerEntity)
 				{
-					//attackPlayer(&game->player, enemy, game->liveAnimations, &game->animationsDataBase);
-					// change state to attack 
-					// TODO: where do I change the animation?
+					// attackPlayer(&game->player, enemy, game->liveAnimations, &game->animationsDataBase);
+					//  change state to attack
+					enemy->state = EnemyAttacking; // todo> I need a better switch of state?
+												   //  TODO: where do I change the animation?
 				}
-				else if (calcDistance(game->player.pos, enemy->pos) <= enemy->viewDistance) 
+				else if (calcDistance(game->player.pos, enemy->pos) <= enemy->viewDistance)
 				// TODO: should this be splitted in the change of state and actions in betwen each state
 				{
-					calcNewEnemyPos(game->player.pos, enemy, game); 
+					calcNewEnemyPos(game->player.pos, enemy, game);
 				}
 				// reset timer
 				enemy->movementTimer = 0;
@@ -71,11 +80,16 @@ void updateEnemies(GameData *game)
 			}
 			break;
 		case EnemyAttacking:
-		// add the animation and attack event here?
-		// and stay untill the animation is completed?
+			// add the animation and attack event here?
+			// and stay untill the animation is completed?
+			if (enemy->lives == 0) // TODO: change to int so it doesn"t underflows
+			{
+				enemy->state = EnemyDead;
+			}
+
 			break;
 		case EnemyDead:
-		// once dead stay dead. Play the dead sprite (or animation in case I do it in the future)
+			// once dead stay dead. Play the dead sprite (or animation in case I do it in the future)
 			break;
 		default:
 			break;
