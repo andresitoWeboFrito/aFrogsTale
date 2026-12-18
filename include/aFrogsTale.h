@@ -61,6 +61,19 @@ typedef enum
 	EnemyAttacking
 } EnemyState;
 
+typedef enum
+{
+	PlayerIdle,
+	PlayerDead,
+	PlayerAttacking
+} PlayerState;
+
+typedef enum
+{
+	CoinIdle,
+	CoinCollected
+} CoinState;
+
 // structs
 typedef struct
 {
@@ -115,6 +128,7 @@ typedef struct
 {
 	Position pos;
 	AnimationInstance animation;
+	CoinState state;
 	bool collected;
 } Coin;
 
@@ -147,8 +161,9 @@ typedef struct
 {
 	Position pos;
 	Direction lookDir;
-	unsigned int lives;
+	int lives;
 	AnimationInstance animation;
+	PlayerState state;
 } Player;
 
 typedef struct
