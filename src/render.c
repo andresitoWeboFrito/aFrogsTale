@@ -31,17 +31,20 @@ void renderAnimation(const AnimationInstance *animation, Position pos)
 	DrawTextureRec(animation->data->spriteSheet, frameRectangle, posVector, WHITE);
 }
 
-// TODO: reset the animation to null once it has finished?
 void renderPlayer(Player *player, Sprites *sprites)
 {
-	if (player->animation.playing)
+	if (player->state == PlayerIdle)
+	{
+		// TODO: this needs to be changed after having idle animations for the player
+		if (player->lookDir == Right)
+			DrawTexture(sprites->playerRight, player->pos.x * SPRITE_SIZE, player->pos.y * SPRITE_SIZE, WHITE);
+		else
+			DrawTexture(sprites->playerLeft, player->pos.x * SPRITE_SIZE, player->pos.y * SPRITE_SIZE, WHITE);
+	}
+	else if (player->animation.playing)
 	{
 		renderAnimation(&player->animation, player->pos);
 	}
-	else if (player->lookDir == Right)
-		DrawTexture(sprites->playerRight, player->pos.x * SPRITE_SIZE, player->pos.y * SPRITE_SIZE, WHITE);
-	else
-		DrawTexture(sprites->playerLeft, player->pos.x * SPRITE_SIZE, player->pos.y * SPRITE_SIZE, WHITE);
 }
 
 void renderCoins(CoinsData *coinsData, const Texture2D *coinSprite)
@@ -49,11 +52,11 @@ void renderCoins(CoinsData *coinsData, const Texture2D *coinSprite)
 	for (size_t i = 0; i < coinsData->nCoins; i++)
 	{
 		Coin *coin = &coinsData->coins[i];
-		if (!coin->collected)
+		if (coin->state == CoinIdle)
 		{
 			DrawTexture(*coinSprite, coin->pos.x * SPRITE_SIZE, coin->pos.y * SPRITE_SIZE, WHITE);
 		}
-		else if (coin->animation.playing)
+		else if (coin->state == CoinCollected && coin->animation.playing) // the coin state check is redundant
 		{
 			renderAnimation(&coin->animation, coin->pos);
 		}

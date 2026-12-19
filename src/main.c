@@ -17,36 +17,7 @@ BUGS to fix:
 - When the player is going to be strike to death, the game just ends without knowign why
 - I can not really dodge because the animations happens so fast
 */
-bool initGame(GameData *game)
-{
-	game->map = loadMap(game->mapPath);
-	if (!game->map)
-	{
-		return false;
-	}
 
-	game->player.lookDir = Right;
-	game->player.lives = 3;
-	initAnimation(&game->player.animation, NULL, NULL); // TODO: change to use the callback once it is working
-	game->coinsData.nCoins = 0;
-	game->enemiesData.nEnemies = 0;
-	game->door.isOpen = false;
-	game->state = Playing;
-	game->score = 0;
-
-	if (!checkMap(game->map))
-		return false;
-
-	parseMap(game);
-
-	InitWindow(game->mapWidth * SPRITE_SIZE, (game->mapHeigth + 1.5) * SPRITE_SIZE, "aFrogsTale");
-	if (!loadAllSpritesAndAnimations(&game->sprites, &game->animationsDataBase))
-		return false;
-
-	SetTargetFPS(GAME_SPEED);
-
-	return true;
-}
 
 void updateGameState(GameData *game)
 {

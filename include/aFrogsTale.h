@@ -253,7 +253,9 @@ void changeState(Enemy *enemy, EnemyState newState);
 void setCorrectAnimation(Enemy *enemy, const AnimationsDatabase *db);
 
 /* Fucntions of init.c */
+bool initGame(GameData *game);
 void initAnimation(AnimationInstance *animation, AnimationData *animData, EventCallback callback);
+void initPlayer(Player *player);
 void addEnemy(EnemiesData *enemiesData, Position pos, AnimationsDatabase *animationDB);
 void addCoin(CoinsData *coinsData, Position pos);
 
