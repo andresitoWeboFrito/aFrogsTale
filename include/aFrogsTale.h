@@ -244,13 +244,13 @@ void checkMovementCollisions(GameData *game, Direction playerDir);
 
 /* Functions of animations.c */
 void updateAllAnimations(float deltaTime, GameData *game);
-void updateAnimation(AnimationInstance *anim, float deltaTime);
+void updateAnimation(AnimationInstance *anim, float deltaTime, void *owner, GameData *game);
 
 /* Functions of enemies.c */
 void updateEnemies(GameData *game);
 void calcNewEnemyPos(Position playerPos, Enemy *enemy, GameData *game);
-void changeState(Enemy *enemy, EnemyState newState);
-void setCorrectAnimation(Enemy *enemy, const AnimationsDatabase *db);
+void changeEnemyState(Enemy *enemy, EnemyState newState);
+void setEnemyAnimation(Enemy *enemy, const AnimationsDatabase *db);
 
 /* Fucntions of init.c */
 bool initGame(GameData *game);
@@ -258,5 +258,9 @@ void initAnimation(AnimationInstance *animation, AnimationData *animData, EventC
 void initPlayer(Player *player);
 void addEnemy(EnemiesData *enemiesData, Position pos, AnimationsDatabase *animationDB);
 void addCoin(CoinsData *coinsData, Position pos);
+
+/* Functions of player.c */
+void updatePlayer(Player *player, GameData *game, float *timer);
+void changePlayerState(Player *player, PlayerState newState);
 
 #endif // A_FROGS_TALE_H

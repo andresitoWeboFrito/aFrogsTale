@@ -1,6 +1,6 @@
 #include "aFrogsTale.h"
 
-void updatePlayer(Player *player)
+void updatePlayer(Player *player, GameData *game, float *timer)
 {
 	// todo: update something more that the state?
 
@@ -9,22 +9,44 @@ void updatePlayer(Player *player)
 	case PlayerIdle:
 		if (player->lives <= 0)
 		{
-			player->state = PlayerDead;
+			changePlayerState(player, PlayerDead);
 		}
-		//  if pressed attack key -> player attack
+		else
+		{ // check for the keys and player movement
+			checkPressedKeys(game, timer);
+		}
 		break;
 	case PlayerAttacking:
 		if (player->lives <= 0)
 		{
-			player->state = PlayerDead;
+			changePlayerState(player, PlayerDead);
 		}
-		//  if anim finished -> idle
+		else if (!player->animation.playing)
+		{
+			changePlayerState(player, PlayerIdle);
+		}
 		break;
 	case PlayerDead:
 		// stay on dead
-		//  play ythe dead anim if we hav
 		break;
 	default:
 		break;
+	}
+	
+}
+
+
+void changePlayerState(Player *player, PlayerState newState)
+{
+	player->state = newState;
+	player->animation.timer = 0;
+	player->animation.currentFrame = 0;
+	if (newState == PlayerAttacking)
+	{
+		player->animation.playing = true;
+	}
+	else // dead or idle
+	{
+		player->animation.playing = true;
 	}
 }

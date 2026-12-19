@@ -31,8 +31,8 @@ void checkPressedKeys(GameData *game, float *timer)
 
 	if (IsKeyPressed(KEY_SPACE))
 	{
-		// this is a TEMPORAL fix while Im finishing the change to use state machines on things
-		onPlayerStrikeFrame(&game->player, game);
+		//onPlayerStrikeFrame(&game->player, game);
+		changePlayerState(&game->player, PlayerAttacking);
 
 		// playerAttack(&game->player, game->liveAnimations, &game->animationsDataBase);
 	}

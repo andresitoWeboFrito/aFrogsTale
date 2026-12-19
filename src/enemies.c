@@ -55,7 +55,7 @@ void updateEnemies(GameData *game)
 				{
 					// attackPlayer(&game->player, enemy, game->liveAnimations, &game->animationsDataBase);
 					printf("Enemy %lu, Idle->Attack\n", i);
-					changeState(enemy, EnemyAttacking);
+					changeEnemyState(enemy, EnemyAttacking);
 				}
 				else if (calcDistance(game->player.pos, enemy->pos) <= enemy->viewDistance)
 				{
@@ -67,7 +67,7 @@ void updateEnemies(GameData *game)
 			if (enemy->lives <= 0)
 			{
 				printf("Enemy %lu, Idle->Dead\n", i);
-				changeState(enemy, EnemyDead);
+				changeEnemyState(enemy, EnemyDead);
 			}
 			break;
 		case EnemyAttacking:
@@ -76,12 +76,12 @@ void updateEnemies(GameData *game)
 			if (enemy->lives <= 0)
 			{
 				printf("Enemy %lu, Attacking->Dead\n", i);
-				changeState(enemy, EnemyDead);
+				changeEnemyState(enemy, EnemyDead);
 			}
 			else if (!enemy->animation.playing)
 			{
 				printf("Enemy %lu, Attacking->Idle\n", i);
-				changeState(enemy, EnemyIdle);
+				changeEnemyState(enemy, EnemyIdle);
 			}
 
 			break;
@@ -92,11 +92,11 @@ void updateEnemies(GameData *game)
 			break;
 		}
 		// update the animation data to be the one of the correct animation
-		setCorrectAnimation(enemy, &game->animationsDataBase);
+		setEnemyAnimation(enemy, &game->animationsDataBase);
 	}
 }
 
-void changeState(Enemy *enemy, EnemyState newState)
+void changeEnemyState(Enemy *enemy, EnemyState newState)
 {
 	enemy->state = newState;
 	// restart the animation?
@@ -112,7 +112,7 @@ void changeState(Enemy *enemy, EnemyState newState)
 	}
 }
 
-void setCorrectAnimation(Enemy *enemy, const AnimationsDatabase *db)
+void setEnemyAnimation(Enemy *enemy, const AnimationsDatabase *db)
 {
 	// TODO: maybe move this outisde, before the updateAllAnimations call?
 	// TODO check this because maybe now the enemies can now turn on mid attack

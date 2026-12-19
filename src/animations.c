@@ -3,14 +3,14 @@
 void updateAllAnimations(float deltaTime, GameData *game)
 {
 	// update the player animation
-	updateAnimation(&game->player.animation, deltaTime);
+	updateAnimation(&game->player.animation, deltaTime, &game->player, game);
 
 	// loop enemy
 	for (size_t i = 0; i < game->enemiesData.nEnemies; i++)
 	{
 		Enemy *enemy = &game->enemiesData.enemies[i];
 		// if enemy != dead ?
-		updateAnimation(&enemy->animation, deltaTime);
+		updateAnimation(&enemy->animation, deltaTime, enemy, game);
 	}
 	// loop coins
 	for (size_t i = 0; i < game->coinsData.nCoins; i++)
@@ -18,12 +18,12 @@ void updateAllAnimations(float deltaTime, GameData *game)
 		Coin *coin = &game->coinsData.coins[i];
 		if (!coin->collected) // todo: the animationhas to play the first time...
 		{
-			updateAnimation(&coin->animation, deltaTime);
+			updateAnimation(&coin->animation, deltaTime, NULL, game);
 		}
 	}
 }
 
-void updateAnimation(AnimationInstance *anim, float deltaTime)
+void updateAnimation(AnimationInstance *anim, float deltaTime, void *owner, GameData *game)
 {
 	anim->timer += deltaTime; // TODO> maybe after the animation update?
 
@@ -34,11 +34,9 @@ void updateAnimation(AnimationInstance *anim, float deltaTime)
 		if (anim->currentFrame < (anim->data->nFrames - 1))
 		{
 			anim->currentFrame++;
-			if (anim->currentFrame == anim->data->eventFrame)
+			if (anim->currentFrame == anim->data->eventFrame && anim->callback)
 			{
-				// TODO: finish the call to the callback
-				// if (anim->callback)
-				// 		anim->callback();
+				anim->callback(owner, game);
 			}
 		}
 		else if (anim->data->loop)

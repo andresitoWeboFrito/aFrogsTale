@@ -13,11 +13,12 @@ TODOS:
 	- function to update all of the timers
 	- move the update of the game state to somewhere else?
 	- add a pointer to each entity (player, enemy, coins, etc) with the possible animations (database like)
-BUGS to fix:
-- When the player is going to be strike to death, the game just ends without knowign why
-- I can not really dodge because the animations happens so fast
-*/
+	- move check collisions with coings and door is open out of checkMovementCollisions func
 
+BUGS to fix:
+	- When the player is going to be strike to death, the game just ends without knowign why
+	- I can not really dodge because the animations happens so fast
+*/
 
 void updateGameState(GameData *game)
 {
@@ -59,8 +60,9 @@ int main(int argc, char **argv)
 		timer = timer + GetFrameTime();
 		updateTimers(&game.player, &game.enemiesData);
 
-		// Check the player inputs
-		checkPressedKeys(&game, &timer);
+		// update the player
+		updatePlayer(&game.player, &game, &timer);
+		// checkPressedKeys(&game, &timer);
 
 		// Actions of the enemies
 		updateEnemies(&game);
