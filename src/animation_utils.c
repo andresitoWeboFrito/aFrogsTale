@@ -35,9 +35,9 @@ bool loadAnimation(AnimationData *animationData, const char *name, float frameTi
 	animationData->nFrames = animationData->spriteSheet.width / SPRITE_SIZE;
 	animationData->frameTime = frameTime;
 
-	if (eventFrame >= animationData->nFrames)
+	if (eventFrame >= (int)animationData->nFrames)
 	{
-		printf("%sThe event frame for %s is out of bounds. Max is %u (= nFrames - 1), inputed is %u\n %s", TERM_YELLOW, name, (animationData->nFrames - 1), eventFrame, TERM_RESET);
+		printf("%sThe event frame for %s is out of bounds. Max is %i (= nFrames - 1), inputed is %i\n %s", TERM_YELLOW, name, (animationData->nFrames - 1), eventFrame, TERM_RESET);
 		animationData->eventFrame = -1;
 	}
 	else
