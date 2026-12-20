@@ -49,6 +49,12 @@ void onEnemyStrikeFrame(const void *owner, void *gameData)
 	const Enemy *enemy = (Enemy *)(owner);
 	GameData *game = (GameData *)gameData;
 
+	if (enemy->state != EnemyAttacking)
+	{
+		printf("%sDebug!%s Enemy attack callback is still ongoing after enemy is dead\n", TERM_RED, TERM_RESET);
+		return;
+	}
+
 	TileStatus attackedTile = checkTile(calcNewPosition(enemy->pos, enemy->dir), game);
 
 	if (!attackedTile.free && attackedTile.item == PlayerEntity)
