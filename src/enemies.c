@@ -108,14 +108,14 @@ void changeEnemyState(Enemy *enemy, EnemyState newState)
 	}
 	else // dead
 	{
-		enemy->animation.playing = true;
+		enemy->animation.playing = false;
 	}
 }
 
 void setEnemyAnimation(Enemy *enemy, const AnimationsDatabase *db)
 {
 	// TODO: maybe move this outisde, before the updateAllAnimations call?
-	// TODO check this because maybe now the enemies can now turn on mid attack
+
 	if (enemy->state == EnemyIdle && enemy->dir == Left)
 	{
 		enemy->animation.data = &db->EnemyIdleLeft;
@@ -128,8 +128,12 @@ void setEnemyAnimation(Enemy *enemy, const AnimationsDatabase *db)
 	{
 		enemy->animation.data = &db->EnemyBasicAttackLeft;
 	}
-	else
+	else if (enemy->state == EnemyAttacking && enemy->dir == Right)
 	{
 		enemy->animation.data = &db->EnemyBasicAttackRight;
+	}
+	else
+	{
+		enemy->animation.data = NULL;
 	}
 }

@@ -93,7 +93,7 @@ typedef struct
 
 typedef struct
 {
-	AnimationData *data;
+	const AnimationData *data;
 	unsigned int currentFrame;
 	float timer;
 	EventCallback callback;
@@ -263,6 +263,6 @@ void addCoin(CoinsData *coinsData, Position pos);
 /* Functions of player.c */
 void updatePlayer(Player *player, GameData *game, float *timer);
 void changePlayerState(Player *player, PlayerState newState);
-void setPlayerAnimation(Player *player, AnimationsDatabase *db);
+void setPlayerAnimation(Player *player, const AnimationsDatabase *db);
 
 #endif // A_FROGS_TALE_H

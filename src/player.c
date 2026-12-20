@@ -48,11 +48,11 @@ void changePlayerState(Player *player, PlayerState newState)
 	}
 	else // dead or idle
 	{
-		player->animation.playing = true;
+		player->animation.playing = false;
 	}
 }
 
-void setPlayerAnimation(Player *player, AnimationsDatabase *db)
+void setPlayerAnimation(Player *player, const AnimationsDatabase *db)
 {
 	if (player->state == PlayerAttacking && player->lookDir == Left)
 	{
@@ -61,5 +61,9 @@ void setPlayerAnimation(Player *player, AnimationsDatabase *db)
 	else if (player->state == PlayerAttacking && player->lookDir == Right)
 	{
 		player->animation.data = &db->PlayerBasicAttackRight;
+	}
+	else
+	{
+		player->animation.data = NULL;
 	}
 }
