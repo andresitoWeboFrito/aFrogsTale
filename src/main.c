@@ -30,6 +30,19 @@ void updateGameState(GameData *game)
 	}
 }
 
+void drawGame(const GameData *game)
+{
+	BeginDrawing();
+	ClearBackground(BLACK);
+	renderBackground(game->map, &game->sprites);
+	renderExit(&game->door, &game->sprites.doorOpen, &game->sprites.doorClosed);
+	renderEnemies(&game->enemiesData, &game->sprites);
+	renderPlayer(&game->player, &game->sprites);
+	renderCoins(&game->coinsData, &game->sprites.coin);
+	renderCounters(game);
+	EndDrawing();
+}
+
 void runGame(GameData *game)
 {
 }
@@ -37,8 +50,6 @@ void runGame(GameData *game)
 int main(int argc, char **argv)
 {
 	GameData game;
-	float timer = 0;
-	unsigned int frameCounter = 0;
 
 	if (argc == 2)
 	{
@@ -73,23 +84,25 @@ int main(int argc, char **argv)
 			{
 				game.door.isOpen = true;
 			}
+
+			// draw each frame
+			drawGame(&game);
+
 			// update the animation frames
 			updateAllAnimations(GetFrameTime(), &game);
 
 			// update the game state
 			updateGameState(&game);
-
-			// draw each frame
-			BeginDrawing();
-			ClearBackground(BLACK);
-			renderBackground(game.map, &game.sprites);
-			renderExit(&game.door, &game.sprites.doorOpen, &game.sprites.doorClosed);
-			renderEnemies(&game.enemiesData, &game.sprites);
-			renderPlayer(&game.player, &game.sprites);
-			renderCoins(&game.coinsData, &game.sprites.coin);
-			renderCounters(&game);
-			EndDrawing();
 		}
+
+		while (game.finishTimer < FINISH_TIME && game.state == Died)
+		{
+			drawGame(&game);
+			
+			updateAllAnimations(GetFrameTime(), &game);
+			game.finishTimer += GetFrameTime();
+		}
+
 		if (game.state == Won)
 		{
 			// display you won screen

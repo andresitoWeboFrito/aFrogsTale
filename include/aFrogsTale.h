@@ -20,7 +20,7 @@
 #define ENEMY_MOVEMENT_TIMER 1.5f // this is one movement every 1,5 seconds
 #define DEFAULT_FRAME_TIME 0.2f
 #define FAST_FRAME_TIME 0.1f
-#define FINISH_TIME 0.5f
+#define FINISH_TIME 1.5f
 
 // escape codes for printf
 #define TERM_GREEN "\033[32m"
@@ -216,8 +216,8 @@ bool checkItems(char **map);
 
 /* Functions of render.c */
 void renderBackground(char **map, const Sprites *sprites);
-void renderPlayer(Player *player, Sprites *sprites);
-void renderCoins(CoinsData *coinsData, const Texture2D *coinSprite);
+void renderPlayer(const Player *player, const Sprites *sprites);
+void renderCoins(const CoinsData *coinsData, const Texture2D *coinSprite);
 void renderExit(const DoorInfo *door, const Texture2D *openDoorSprite, const Texture2D *closeDoorSprite);
 void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites);
 void renderAnimation(const AnimationInstance *animation, Position pos);

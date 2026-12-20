@@ -31,7 +31,7 @@ void renderAnimation(const AnimationInstance *animation, Position pos)
 	DrawTextureRec(animation->data->spriteSheet, frameRectangle, posVector, WHITE);
 }
 
-void renderPlayer(Player *player, Sprites *sprites)
+void renderPlayer(const Player *player, const Sprites *sprites)
 {
 	if (player->state == PlayerIdle)
 	{
@@ -47,11 +47,11 @@ void renderPlayer(Player *player, Sprites *sprites)
 	}
 }
 
-void renderCoins(CoinsData *coinsData, const Texture2D *coinSprite)
+void renderCoins(const CoinsData *coinsData, const Texture2D *coinSprite)
 {
 	for (size_t i = 0; i < coinsData->nCoins; i++)
 	{
-		Coin *coin = &coinsData->coins[i];
+		const Coin *coin = &coinsData->coins[i];
 		if (coin->state == CoinIdle)
 		{
 			DrawTexture(*coinSprite, coin->pos.x * SPRITE_SIZE, coin->pos.y * SPRITE_SIZE, WHITE);
@@ -87,8 +87,11 @@ void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites)
 		}
 		else
 		{
-			// DELETE this is just debug!
-			printf("%sTrying to display animation for enemy, but animation.playing is false!%s", TERM_RED, TERM_RESET);
+			printf("%sTrying to display animation for enemy, but animation.playing is false!\n%s", TERM_RED, TERM_RESET);
+			if (enemy->state == EnemyIdle)
+				printf("EnemyState is idle\n");
+			else
+				printf("EnemyState is Attacking\n");
 		}
 	}
 }
@@ -101,8 +104,10 @@ void renderCounters(const GameData *game)
 
 void renderWonScreen()
 {
+	// tbd
 }
 
 void renderDiedScreen()
 {
+	// tbd
 }
