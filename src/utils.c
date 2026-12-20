@@ -5,7 +5,6 @@ bool isPosEqual(Position pos1, Position pos2)
 	return (pos1.x == pos2.x && pos1.y == pos2.y);
 }
 
-
 Position calcNewPosition(Position oldPos, Direction direction)
 {
 	Position newPos;
@@ -44,7 +43,7 @@ TileStatus checkTile(Position desiredTile, GameData *game)
 			return (TileStatus){.free = false, .item = EnemyEntity, .itemPtr = enemy};
 		}
 	}
-	if (isPosEqual(desiredTile, game->player.pos))
+	if (game->player.state != PlayerDead && isPosEqual(desiredTile, game->player.pos))
 	{
 		// the player is on the tile
 		return (TileStatus){.free = false, .item = PlayerEntity, .itemPtr = &game->player};
@@ -59,7 +58,7 @@ TileStatus checkTile(Position desiredTile, GameData *game)
 		for (size_t i = 0; i < game->coinsData.nCoins; i++)
 		{
 			Coin *coin = &game->coinsData.coins[i];
-			if (!coin->collected && isPosEqual(desiredTile, coin->pos))
+			if (coin->state != CoinCollected && isPosEqual(desiredTile, coin->pos))
 			{
 				return (TileStatus){.free = true, .item = CoinEntity, .itemPtr = coin};
 			}

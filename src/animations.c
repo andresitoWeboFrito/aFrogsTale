@@ -16,10 +16,7 @@ void updateAllAnimations(float deltaTime, GameData *game)
 	for (size_t i = 0; i < game->coinsData.nCoins; i++)
 	{
 		Coin *coin = &game->coinsData.coins[i];
-		if (!coin->collected) // todo: the animationhas to play the first time...
-		{
-			updateAnimation(&coin->animation, deltaTime, NULL, game);
-		}
+		updateAnimation(&coin->animation, deltaTime, NULL, game);
 	}
 }
 
@@ -34,7 +31,7 @@ void updateAnimation(AnimationInstance *anim, float deltaTime, void *owner, Game
 		if (anim->currentFrame < (anim->data->nFrames - 1))
 		{
 			anim->currentFrame++;
-			if ((int) anim->currentFrame == anim->data->eventFrame && anim->callback)
+			if ((int)anim->currentFrame == anim->data->eventFrame && anim->callback)
 			{
 				anim->callback(owner, game);
 			}
@@ -49,4 +46,3 @@ void updateAnimation(AnimationInstance *anim, float deltaTime, void *owner, Game
 		}
 	}
 }
-

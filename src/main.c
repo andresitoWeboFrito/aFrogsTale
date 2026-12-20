@@ -4,7 +4,6 @@
 TODOS:
 	- create a relevant utils for each "function" (i.e. animation utils, enemies utils, map utils and so)
 	- improve combat (more life points for enemies, different attacks, enemies attack back...)
-	- add map generator
 	- add the bump with an enemy animation (hard coded?)
 	- improve walls and borders
 	- add different ground textures
@@ -13,11 +12,6 @@ TODOS:
 	- function to update all of the timers
 	- move the update of the game state to somewhere else?
 	- add a pointer to each entity (player, enemy, coins, etc) with the possible animations (database like)
-	- move check collisions with coings and door is open out of checkMovementCollisions func
-
-BUGS to fix:
-	- When the player is going to be strike to death, the game just ends without knowign why
-	- I can not really dodge because the animations happens so fast
 */
 
 void updateGameState(GameData *game)
@@ -35,7 +29,7 @@ void updateGameState(GameData *game)
 		game->state = Playing;
 	}
 }
-int main(int argc, char **argv)
+int main(int argc, char **argv) 
 {
 	GameData game;
 	float timer = 0;
@@ -54,7 +48,7 @@ int main(int argc, char **argv)
 
 	if (!initGame(&game))
 		return 0;
-	while (!WindowShouldClose() && game.state == Playing)
+	while (!WindowShouldClose())
 	{
 		// TODO: move the timer to the player struct
 		timer = timer + GetFrameTime();
@@ -80,15 +74,14 @@ int main(int argc, char **argv)
 		ClearBackground(BLACK);
 		renderBackground(game.map, &game.sprites);
 		renderExit(&game.door, &game.sprites.doorOpen, &game.sprites.doorClosed);
-		renderCoins(&game.coinsData, &game.sprites.coin);
 		renderEnemies(&game.enemiesData, &game.sprites);
 		renderPlayer(&game.player, &game.sprites);
+		renderCoins(&game.coinsData, &game.sprites.coin);
 		renderCounters(&game);
 		EndDrawing();
 
 		// update the animation frames
 		updateAllAnimations(GetFrameTime(), &game);
-		//	resetFinishedAnimations(&game.player, &game.coinsData, &game.enemiesData);
 
 		// update the game state
 		updateGameState(&game);
@@ -105,3 +98,4 @@ int main(int argc, char **argv)
 	printf("%sYour score was: %lu\n", TERM_GREEN, game.score);
 	return 0;
 }
+

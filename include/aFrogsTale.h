@@ -130,7 +130,6 @@ typedef struct
 	Position pos;
 	AnimationInstance animation;
 	CoinState state;
-	bool collected;
 } Coin;
 
 typedef struct

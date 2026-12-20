@@ -40,7 +40,7 @@ void onPlayerStrikeFrame(const void *owner, void *gameData)
 	if (!attackedTile.free && attackedTile.item == EnemyEntity)
 	{
 		Enemy *attackedEnemy = (Enemy *)attackedTile.itemPtr;
-		attackedEnemy->lives--; // TODO: this should be enemy lives - 1
+		attackedEnemy->lives--;
 		game->score = game->score + 100;
 	}
 }

@@ -82,7 +82,6 @@ void addCoin(CoinsData *coinsData, Position pos)
 
 		// add a new coin
 		coin->pos = pos;
-		coin->collected = false;
 		coin->state = CoinIdle;
 		initAnimation(&coin->animation, NULL, NULL);
 		coinsData->nCoins++;
