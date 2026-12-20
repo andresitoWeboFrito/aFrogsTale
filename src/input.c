@@ -1,31 +1,31 @@
 #include "aFrogsTale.h"
 
-void checkPressedKeys(GameData *game, float *timer)
+void checkPressedKeys(GameData *game)
 {
 	// Movement keys (with a timer!)
-	if (*timer >= MOVEMENT_TIMER)
+	if (game->player.movementTimer >= MOVEMENT_TIMER)
 	{
 		if (IsKeyDown(KEY_D))
 		{
 			checkMovementCollisions(game, Right);
 			game->player.lookDir = Right;
-			*timer = 0;
+			game->player.movementTimer = 0;
 		}
 		else if (IsKeyDown(KEY_A))
 		{
 			checkMovementCollisions(game, Left);
 			game->player.lookDir = Left;
-			*timer = 0;
+			game->player.movementTimer = 0;
 		}
 		else if (IsKeyDown(KEY_S))
 		{
 			checkMovementCollisions(game, Down);
-			*timer = 0;
+			game->player.movementTimer = 0;
 		}
 		else if (IsKeyDown(KEY_W))
 		{
 			checkMovementCollisions(game, Up);
-			*timer = 0;
+			game->player.movementTimer = 0;
 		}
 	}
 

@@ -98,3 +98,11 @@ void renderCounters(const GameData *game)
 	DrawText(TextFormat("Score: %04d", game->score), ((game->mapWidth / 2 - 0.5) * SPRITE_SIZE), (game->mapHeigth + 0.25) * SPRITE_SIZE, 20, WHITE);
 	DrawText(TextFormat("Lives %d", game->player.lives), (game->mapWidth / 2 * SPRITE_SIZE), (game->mapHeigth + 0.75) * SPRITE_SIZE, 20, WHITE);
 }
+
+void renderWonScreen()
+{
+}
+
+void renderDiedScreen()
+{
+}

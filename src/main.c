@@ -29,7 +29,12 @@ void updateGameState(GameData *game)
 		game->state = Playing;
 	}
 }
-int main(int argc, char **argv) 
+
+void runGame(GameData *game)
+{
+}
+
+int main(int argc, char **argv)
 {
 	GameData game;
 	float timer = 0;
@@ -50,41 +55,57 @@ int main(int argc, char **argv)
 		return 0;
 	while (!WindowShouldClose())
 	{
-		// TODO: move the timer to the player struct
-		timer = timer + GetFrameTime();
-		updateTimers(&game.player, &game.enemiesData);
-
-		// update the player
-		updatePlayer(&game.player, &game, &timer);
-
-		// Update the enemies
-		updateEnemies(&game);
-
-		// Update the coins
-		updateCoins(&game.coinsData, &game);
-
-		// TODO move this check to its own door function?
-		if (game.coinsData.remaininCoins == 0)
+		while (game.state == Playing)
 		{
-			game.door.isOpen = true;
+			updateTimers(&game.player, &game.enemiesData);
+
+			// update the player
+			updatePlayer(&game.player, &game);
+
+			// Update the enemies
+			updateEnemies(&game);
+
+			// Update the coins
+			updateCoins(&game.coinsData, &game);
+
+			// TODO move this check to its own door function?
+			if (game.coinsData.remaininCoins == 0)
+			{
+				game.door.isOpen = true;
+			}
+			// update the animation frames
+			updateAllAnimations(GetFrameTime(), &game);
+
+			// update the game state
+			updateGameState(&game);
+
+			// draw each frame
+			BeginDrawing();
+			ClearBackground(BLACK);
+			renderBackground(game.map, &game.sprites);
+			renderExit(&game.door, &game.sprites.doorOpen, &game.sprites.doorClosed);
+			renderEnemies(&game.enemiesData, &game.sprites);
+			renderPlayer(&game.player, &game.sprites);
+			renderCoins(&game.coinsData, &game.sprites.coin);
+			renderCounters(&game);
+			EndDrawing();
 		}
-
-		// draw each frame
-		BeginDrawing();
-		ClearBackground(BLACK);
-		renderBackground(game.map, &game.sprites);
-		renderExit(&game.door, &game.sprites.doorOpen, &game.sprites.doorClosed);
-		renderEnemies(&game.enemiesData, &game.sprites);
-		renderPlayer(&game.player, &game.sprites);
-		renderCoins(&game.coinsData, &game.sprites.coin);
-		renderCounters(&game);
-		EndDrawing();
-
-		// update the animation frames
-		updateAllAnimations(GetFrameTime(), &game);
-
-		// update the game state
-		updateGameState(&game);
+		if (game.state == Won)
+		{
+			// display you won screen
+			BeginDrawing();
+			ClearBackground(BLACK);
+			DrawText("You Won!", 0, 0, 12, GREEN);
+			EndDrawing();
+		}
+		else
+		{
+			// display died screen
+			BeginDrawing();
+			ClearBackground(BLACK);
+			DrawText("You Died :(!", 0, 0, 12, RED);
+			EndDrawing();
+		}
 	}
 
 	CloseWindow();
@@ -98,4 +119,3 @@ int main(int argc, char **argv)
 	printf("%sYour score was: %lu\n", TERM_GREEN, game.score);
 	return 0;
 }
-

@@ -20,6 +20,7 @@
 #define ENEMY_MOVEMENT_TIMER 1.5f // this is one movement every 1,5 seconds
 #define DEFAULT_FRAME_TIME 0.2f
 #define FAST_FRAME_TIME 0.1f
+#define FINISH_TIME 0.5f
 
 // escape codes for printf
 #define TERM_GREEN "\033[32m"
@@ -164,6 +165,7 @@ typedef struct
 	int lives;
 	AnimationInstance animation;
 	PlayerState state;
+	float movementTimer;
 } Player;
 
 typedef struct
@@ -193,6 +195,7 @@ typedef struct
 	EnemiesData enemiesData;
 	size_t score;
 	DoorInfo door;
+	float finishTimer;
 } GameData;
 
 /* Functons of animation_utils.c */
@@ -221,7 +224,7 @@ void renderAnimation(const AnimationInstance *animation, Position pos);
 void renderCounters(const GameData *game);
 
 /* Functions of input.c */
-void checkPressedKeys(GameData *game, float *timer);
+void checkPressedKeys(GameData *game);
 
 /* Functions of utils.c */
 bool isPosEqual(Position pos1, Position pos2);
@@ -259,7 +262,7 @@ void addEnemy(EnemiesData *enemiesData, Position pos, AnimationsDatabase *animat
 void addCoin(CoinsData *coinsData, Position pos);
 
 /* Functions of player.c */
-void updatePlayer(Player *player, GameData *game, float *timer);
+void updatePlayer(Player *player, GameData *game);
 void changePlayerState(Player *player, PlayerState newState);
 void setPlayerAnimation(Player *player, const AnimationsDatabase *db);
 

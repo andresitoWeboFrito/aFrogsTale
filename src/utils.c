@@ -74,7 +74,7 @@ void updateTimers(Player *player, EnemiesData *enemiesData)
 {
 	float deltaTime = GetFrameTime();
 
-	// TODO: update the player timer once it is in the player struct
+	player->movementTimer = player->movementTimer + deltaTime;
 
 	for (size_t i = 0; i < enemiesData->nEnemies; i++)
 	{

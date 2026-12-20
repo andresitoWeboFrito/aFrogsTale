@@ -1,6 +1,6 @@
 #include "aFrogsTale.h"
 
-void updatePlayer(Player *player, GameData *game, float *timer)
+void updatePlayer(Player *player, GameData *game)
 {
 	// todo: update something more that the state?
 
@@ -14,7 +14,7 @@ void updatePlayer(Player *player, GameData *game, float *timer)
 		else
 		{
 			// check for the keys and player movement
-			checkPressedKeys(game, timer);
+			checkPressedKeys(game);
 		}
 		break;
 	case PlayerAttacking:
