@@ -12,7 +12,8 @@ void updatePlayer(Player *player, GameData *game, float *timer)
 			changePlayerState(player, PlayerDead);
 		}
 		else
-		{ // check for the keys and player movement
+		{
+			// check for the keys and player movement
 			checkPressedKeys(game, timer);
 		}
 		break;
@@ -32,9 +33,9 @@ void updatePlayer(Player *player, GameData *game, float *timer)
 	default:
 		break;
 	}
-	
-}
 
+	setPlayerAnimation(player, &game->animationsDataBase);
+}
 
 void changePlayerState(Player *player, PlayerState newState)
 {
@@ -48,5 +49,17 @@ void changePlayerState(Player *player, PlayerState newState)
 	else // dead or idle
 	{
 		player->animation.playing = true;
+	}
+}
+
+void setPlayerAnimation(Player *player, AnimationsDatabase *db)
+{
+	if (player->state == PlayerAttacking && player->lookDir == Left)
+	{
+		player->animation.data = &db->PlayerBasicAttackLeft;
+	}
+	else if (player->state == PlayerAttacking && player->lookDir == Right)
+	{
+		player->animation.data = &db->PlayerBasicAttackRight;
 	}
 }

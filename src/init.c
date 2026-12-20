@@ -45,7 +45,7 @@ void initPlayer(Player *player)
 {
 	player->lookDir = Right;
 	player->lives = 3;
-	initAnimation(&player->animation, NULL, NULL); // TODO: change to use the callback once it is working
+	initAnimation(&player->animation, NULL, onPlayerStrikeFrame); // TODO: change to use the callback once it is working
 	player->state = PlayerIdle;
 }
 

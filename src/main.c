@@ -18,6 +18,7 @@ TODOS:
 BUGS to fix:
 	- When the player is going to be strike to death, the game just ends without knowign why
 	- I can not really dodge because the animations happens so fast
+	- Player loses health when killing an enemy
 */
 
 void updateGameState(GameData *game)

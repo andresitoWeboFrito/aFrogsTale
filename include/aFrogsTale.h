@@ -19,6 +19,7 @@
 #define ANIMATION_SPEED 12
 #define ENEMY_MOVEMENT_TIMER 1.5f // this is one movement every 1,5 seconds
 #define DEFAULT_FRAME_TIME 0.2f
+#define FAST_FRAME_TIME 0.1f
 
 // escape codes for printf
 #define TERM_GREEN "\033[32m"
@@ -262,5 +263,6 @@ void addCoin(CoinsData *coinsData, Position pos);
 /* Functions of player.c */
 void updatePlayer(Player *player, GameData *game, float *timer);
 void changePlayerState(Player *player, PlayerState newState);
+void setPlayerAnimation(Player *player, AnimationsDatabase *db);
 
 #endif // A_FROGS_TALE_H

@@ -72,9 +72,9 @@ bool loadAllSpritesAndAnimations(Sprites *sprites, AnimationsDatabase *animation
 		return false;
 
 	// Animations
-	else if (!loadAnimation(&animations->PlayerBasicAttackRight, "player_attack_right.png", DEFAULT_FRAME_TIME, 3, false))
+	else if (!loadAnimation(&animations->PlayerBasicAttackRight, "player_attack_right.png", FAST_FRAME_TIME, 3, false))
 		return false;
-	else if (!loadAnimation(&animations->PlayerBasicAttackLeft, "player_attack_left.png", DEFAULT_FRAME_TIME, 3, false))
+	else if (!loadAnimation(&animations->PlayerBasicAttackLeft, "player_attack_left.png", FAST_FRAME_TIME, 3, false))
 		return false;
 	else if (!loadAnimation(&animations->CollectCoin, "collect_coin.png", DEFAULT_FRAME_TIME, -1, false))
 		return false;
