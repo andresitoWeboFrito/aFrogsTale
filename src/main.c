@@ -62,10 +62,18 @@ int main(int argc, char **argv)
 
 		// update the player
 		updatePlayer(&game.player, &game, &timer);
-		// checkPressedKeys(&game, &timer);
 
-		// Actions of the enemies
+		// Update the enemies
 		updateEnemies(&game);
+
+		// Update the coins
+		updateCoins(&game.coinsData, &game);
+
+		// TODO move this check to its own door function?
+		if (game.coinsData.remaininCoins == 0)
+		{
+			game.door.isOpen = true;
+		}
 
 		// draw each frame
 		BeginDrawing();

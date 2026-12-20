@@ -1,20 +1,5 @@
 #include "aFrogsTale.h"
 
-void checkCollisionWithCoins(CoinsData *coinsData, Position player, size_t *score, AnimationInstance *liveAnimations, const AnimationsDatabase *animationsDatabase)
-{
-	for (size_t i = 0; i < coinsData->nCoins; i++)
-	{
-		if (isPosEqual(coinsData->coins[i].pos, player) && !coinsData->coins[i].collected)
-		{
-			coinsData->coins[i].collected = true;
-			// coinsData->coins[i].animation = addAnimation(liveAnimations, &animationsDatabase->CollectCoin, &coinsData->coins[i], NULL);
-			coinsData->remaininCoins--;
-			*score = *score + 10;
-			return;
-		}
-	}
-}
-
 bool isCollidingWithEnemies(Position playerPos, const EnemiesData *enemiesData)
 {
 	for (size_t i = 0; i < enemiesData->nEnemies; i++)
@@ -50,13 +35,5 @@ void checkMovementCollisions(GameData *game, Direction playerDir)
 	{
 		// If it is not wall or not a (live) enemy, update the position
 		game->player.pos = newPos;
-	}
-	// check if a coin is collected
-	checkCollisionWithCoins(&game->coinsData, game->player.pos, &game->score, NULL, &game->animationsDataBase);
-
-	// TODO: Should this be done in some other place?
-	if (game->coinsData.remaininCoins == 0)
-	{
-		game->door.isOpen = true;
 	}
 }

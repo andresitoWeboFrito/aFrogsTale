@@ -239,7 +239,6 @@ void onPlayerStrikeFrame(const void *owner, void *gameData);
 void onEnemyStrikeFrame(const void *owner, void *gameData);
 
 /* Functions of collisions.c */
-void checkCollisionWithCoins(CoinsData *coinsData, Position player, size_t *score, AnimationInstance *liveAnimations, const AnimationsDatabase *animationsDatabase);
 bool isCollidingWithEnemies(Position playerPos, const EnemiesData *enemiesData);
 void checkMovementCollisions(GameData *game, Direction playerDir);
 
@@ -264,5 +263,10 @@ void addCoin(CoinsData *coinsData, Position pos);
 void updatePlayer(Player *player, GameData *game, float *timer);
 void changePlayerState(Player *player, PlayerState newState);
 void setPlayerAnimation(Player *player, const AnimationsDatabase *db);
+
+/* Functions of coins.c */
+void updateCoins(CoinsData *coinsData, GameData *game);
+void changeCoinState(Coin *coin, CoinState newState);
+void setCoinAnimation(Coin *coin, const AnimationsDatabase *db);
 
 #endif // A_FROGS_TALE_H
