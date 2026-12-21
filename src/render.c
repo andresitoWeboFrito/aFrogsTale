@@ -41,7 +41,7 @@ void renderPlayer(const Player *player, const Sprites *sprites)
 		else
 			DrawTexture(sprites->playerLeft, player->pos.x * SPRITE_SIZE, player->pos.y * SPRITE_SIZE, WHITE);
 	}
-	else if (player->animation.playing)
+	else if (player->state == PlayerAttacking && player->animation.playing)
 	{
 		renderAnimation(&player->animation, player->pos);
 	}
@@ -102,12 +102,8 @@ void renderCounters(const GameData *game)
 	DrawText(TextFormat("Lives %d", game->player.lives), (game->mapWidth / 2 * SPRITE_SIZE), (game->mapHeigth + 0.75) * SPRITE_SIZE, 20, WHITE);
 }
 
-void renderWonScreen()
+void renderEndScreen(char*)
 {
 	// tbd
 }
 
-void renderDiedScreen()
-{
-	// tbd
-}

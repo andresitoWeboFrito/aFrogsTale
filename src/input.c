@@ -31,9 +31,7 @@ void checkPressedKeys(GameData *game)
 
 	if (IsKeyPressed(KEY_SPACE))
 	{
-		//onPlayerStrikeFrame(&game->player, game);
+		printf("Player, Idle->Attack\n");
 		changePlayerState(&game->player, PlayerAttacking);
-
-		// playerAttack(&game->player, game->liveAnimations, &game->animationsDataBase);
 	}
 }

@@ -20,7 +20,7 @@
 #define ENEMY_MOVEMENT_TIMER 1.5f // this is one movement every 1,5 seconds
 #define DEFAULT_FRAME_TIME 0.2f
 #define FAST_FRAME_TIME 0.1f
-#define FINISH_TIME 1.5f
+#define FINISH_TIME 0.5f
 
 // escape codes for printf
 #define TERM_GREEN "\033[32m"
@@ -222,6 +222,7 @@ void renderExit(const DoorInfo *door, const Texture2D *openDoorSprite, const Tex
 void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites);
 void renderAnimation(const AnimationInstance *animation, Position pos);
 void renderCounters(const GameData *game);
+void renderEndScreen();
 
 /* Functions of input.c */
 void checkPressedKeys(GameData *game);
@@ -247,6 +248,8 @@ void checkMovementCollisions(GameData *game, Direction playerDir);
 /* Functions of animations.c */
 void updateAllAnimations(float deltaTime, GameData *game);
 void updateAnimation(AnimationInstance *anim, float deltaTime, void *owner, GameData *game);
+void loopAnimationsAfterEnd(float deltaTime, GameData *game);
+void loopAnimation(AnimationInstance *anim, float deltaTime);
 
 /* Functions of enemies.c */
 void updateEnemies(GameData *game);

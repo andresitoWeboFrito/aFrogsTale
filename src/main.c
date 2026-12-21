@@ -16,7 +16,7 @@ TODOS:
 
 void updateGameState(GameData *game)
 {
-	if (game->player.lives <= 0)
+	if (game->player.state == PlayerDead)
 	{
 		game->state = Died;
 	}
@@ -95,11 +95,11 @@ int main(int argc, char **argv)
 			updateGameState(&game);
 		}
 
+		// Display continue displaying the game for half a second
 		while (game.finishTimer < FINISH_TIME && game.state == Died)
 		{
 			drawGame(&game);
-			
-			updateAllAnimations(GetFrameTime(), &game);
+			loopAnimationsAfterEnd(GetFrameTime(), &game);
 			game.finishTimer += GetFrameTime();
 		}
 

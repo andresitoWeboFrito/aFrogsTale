@@ -9,6 +9,7 @@ void updatePlayer(Player *player, GameData *game)
 	case PlayerIdle:
 		if (player->lives <= 0)
 		{
+			printf("Player, Idle->Dead\n");
 			changePlayerState(player, PlayerDead);
 		}
 		else
@@ -20,10 +21,12 @@ void updatePlayer(Player *player, GameData *game)
 	case PlayerAttacking:
 		if (player->lives <= 0)
 		{
+			printf("Player, Attack->Dead\n");
 			changePlayerState(player, PlayerDead);
 		}
 		else if (!player->animation.playing)
 		{
+			printf("Player, Attack->Idle\n");
 			changePlayerState(player, PlayerIdle);
 		}
 		break;
