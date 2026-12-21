@@ -21,6 +21,7 @@
 #define DEFAULT_FRAME_TIME 0.2f
 #define FAST_FRAME_TIME 0.1f
 #define FINISH_TIME 0.5f
+#define FONT_SIZE 20
 
 // escape codes for printf
 #define TERM_GREEN "\033[32m"
@@ -222,7 +223,7 @@ void renderExit(const DoorInfo *door, const Texture2D *openDoorSprite, const Tex
 void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites);
 void renderAnimation(const AnimationInstance *animation, Position pos);
 void renderCounters(const GameData *game);
-void renderEndScreen();
+void renderEndScreen(char *msg, Color color, size_t score);
 
 /* Functions of input.c */
 void checkPressedKeys(GameData *game);

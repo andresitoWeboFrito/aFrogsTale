@@ -105,19 +105,13 @@ int main(int argc, char **argv)
 
 		if (game.state == Won)
 		{
-			// display you won screen
-			BeginDrawing();
-			ClearBackground(BLACK);
-			DrawText("You Won!", 0, 0, 12, GREEN);
-			EndDrawing();
+			// Display you Won screen
+			renderEndScreen("You Won!", GREEN, game.score);
 		}
 		else
 		{
-			// display died screen
-			BeginDrawing();
-			ClearBackground(BLACK);
-			DrawText("You Died :(!", 0, 0, 12, RED);
-			EndDrawing();
+			// Display you died screen
+			renderEndScreen("You died", RED, game.score);
 		}
 	}
 

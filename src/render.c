@@ -98,12 +98,27 @@ void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites)
 
 void renderCounters(const GameData *game)
 {
-	DrawText(TextFormat("Score: %04d", game->score), ((game->mapWidth / 2 - 0.5) * SPRITE_SIZE), (game->mapHeigth + 0.25) * SPRITE_SIZE, 20, WHITE);
-	DrawText(TextFormat("Lives %d", game->player.lives), (game->mapWidth / 2 * SPRITE_SIZE), (game->mapHeigth + 0.75) * SPRITE_SIZE, 20, WHITE);
+	char *score = TextFormat("Score %04lu", game->score);
+	char *lives = TextFormat("Lives %d", game->player.lives);
+	int screenWidth = GetScreenWidth();
+	int scoreWidth = MeasureText(score, FONT_SIZE);
+	int livesWidth = MeasureText(lives, FONT_SIZE);
+
+	DrawText(score, (screenWidth - scoreWidth) / 2, (game->mapHeigth + 0.25) * SPRITE_SIZE, FONT_SIZE, WHITE);
+	DrawText(lives, (screenWidth - livesWidth) / 2, (game->mapHeigth + 0.75) * SPRITE_SIZE, FONT_SIZE, WHITE);
 }
 
-void renderEndScreen(char*)
+void renderEndScreen(char *msg, Color color, size_t score)
 {
-	// tbd
-}
+	char *scoreText = TextFormat("Score %04lu", score);
+	int scoreLen = MeasureText(scoreText, FONT_SIZE);
+	int msgLen = MeasureText(msg, FONT_SIZE);
+	int screenWidth = GetScreenWidth();
+	int screenHeigth = GetScreenHeight();
 
+	BeginDrawing();
+	ClearBackground(BLACK);
+	DrawText(msg, (screenWidth - msgLen) / 2, screenHeigth / 2, FONT_SIZE, color);
+	DrawText(scoreText, (screenWidth - scoreLen) / 2, screenHeigth * 3 / 4, FONT_SIZE, WHITE);
+	EndDrawing();
+}
