@@ -22,6 +22,7 @@
 #define FAST_FRAME_TIME 0.1f
 #define FINISH_TIME 0.5f
 #define FONT_SIZE 20
+#define BIG_FONT_SIZE 40
 
 // escape codes for printf
 #define TERM_GREEN "\033[32m"
@@ -76,6 +77,13 @@ typedef enum
 	CoinIdle,
 	CoinCollected
 } CoinState;
+
+typedef enum
+{
+	PlayGame,
+	MapGenerator,
+	NoScreen
+} GameScreen;
 
 // structs
 typedef struct
@@ -224,6 +232,8 @@ void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites);
 void renderAnimation(const AnimationInstance *animation, Position pos);
 void renderCounters(const GameData *game);
 void renderEndScreen(char *msg, Color color, size_t score);
+void renderMenu();
+void renderMapGeneratorScreen();
 
 /* Functions of input.c */
 void checkPressedKeys(GameData *game);

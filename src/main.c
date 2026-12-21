@@ -12,6 +12,7 @@ TODOS:
 	- function to update all of the timers
 	- move the update of the game state to somewhere else?
 	- add a pointer to each entity (player, enemy, coins, etc) with the possible animations (database like)
+	- make prettier Screens, selections and UI
 */
 
 void updateGameState(GameData *game)
@@ -45,6 +46,7 @@ void drawGame(const GameData *game)
 
 void runGame(GameData *game)
 {
+	// tbd
 }
 
 int main(int argc, char **argv)
@@ -64,19 +66,38 @@ int main(int argc, char **argv)
 
 	if (!initGame(&game))
 		return 0;
-	while (!WindowShouldClose())
+
+	// Render the main menu screen
+	GameScreen gameScreen = PlayGame;
+	while (!IsKeyPressed(KEY_ENTER) && !WindowShouldClose())
 	{
+		if (IsKeyPressed(KEY_LEFT))
+		{
+			gameScreen = PlayGame;
+		}
+		else if (IsKeyPressed(KEY_RIGHT))
+		{
+			gameScreen = MapGenerator;
+		}
+		renderMenu(gameScreen);
+	}
+
+	// if MapGenerator
+	while (!WindowShouldClose() && gameScreen == MapGenerator)
+	{
+		renderMapGeneratorScreen();
+	}
+
+	// if Play game
+	while (!WindowShouldClose() && gameScreen == PlayGame)
+	{
+
 		while (game.state == Playing)
 		{
+			// Update entities & timers
 			updateTimers(&game.player, &game.enemiesData);
-
-			// update the player
 			updatePlayer(&game.player, &game);
-
-			// Update the enemies
 			updateEnemies(&game);
-
-			// Update the coins
 			updateCoins(&game.coinsData, &game);
 
 			// TODO move this check to its own door function?
@@ -116,13 +137,5 @@ int main(int argc, char **argv)
 	}
 
 	CloseWindow();
-
-	if (game.state == Won)
-		printf("%sYou Won!\n%s", TERM_GREEN, TERM_RESET);
-	else
-		// TODO: this has to be color coded, to be well displayed against the raylib logger. But which color?
-		printf("%sYou didn't won, but hey you can always try again ;)\n", TERM_YELLOW);
-
-	printf("%sYour score was: %lu\n", TERM_GREEN, game.score);
 	return 0;
 }
