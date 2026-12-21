@@ -2,11 +2,11 @@ So lets make a game about some samurai frogs, shouldn't we?
 
 This is the game I'm planing to work for the next few weeks in terra. It is a game about a warrior frog made in c using raylib!
 
-![aFrogsTaleWeek8](readme_imgs/aFrogsTaleWeek8.png)
+![MainMenu](readme_imgs/MainMenu.png)
 
 ## Getting the game
 
-You can get the latest release from [here](https://github.com/andresitoWeboFrito/aFrogsTale/releases/tag/week8)
+You can get the latest release from [here](https://github.com/andresitoWeboFrito/aFrogsTale/releases/tag/week9)
 Inside it is an .tar.gz file with the executables and the required game assets (sprites and maps folders)
 
 ## Compiling
@@ -24,6 +24,9 @@ The following commands are available:
 - make re: performs fclean and the recompiles everything
 
 ## Playing
+
+From week 9 release on wards, the game features a Main Title screen. In this scren you can use the left and right arrows to select a "mode" and press the 'ENTER' key to select it.
+At the moment only the play game is available. The Map Generator will take you to an empty page.
 
 The game can be played by launching the linux executable with ```./aFrogsTale ```
 - Use WASD keys to move our samurai frog.
@@ -50,9 +53,9 @@ Go and check it out!
 
 ### Executing the map generator
 
-To execute the generator just run the `./mapExecutor <mapWidth> <mapHeight>`. It expects to receive the width and height of the map as arguments.
+To execute the generator just run the `./mapGenerator <mapWidth> <mapHeight>`. It expects to receive the width and height of the map as arguments.
 
-For a map with width 7 and height 10 it would be then `./mapExecutor 7 10`
+For a map with width 7 and height 10 it would be then `./mapGenerator 7 10`
 
 The generated map will be called `generated.map`. You can play your freshly created map by passing it to the aFrogsTale executable like this: `./aFrogsTale generated.map`
 Have fun! :)
