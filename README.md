@@ -7,6 +7,7 @@ This is the game I'm planing to work for the next few weeks in terra. It is a ga
 ## Getting the game
 
 You can get the latest release from [here](https://github.com/andresitoWeboFrito/aFrogsTale/releases/tag/week8)
+Inside it is an .tar.gz file with the executables and the required game assets (sprites and maps folders)
 
 ## Compiling
 ### Compiling the raylib library
@@ -55,3 +56,16 @@ For a map with width 7 and height 10 it would be then `./mapExecutor 7 10`
 
 The generated map will be called `generated.map`. You can play your freshly created map by passing it to the aFrogsTale executable like this: `./aFrogsTale generated.map`
 Have fun! :)
+
+## Some Screenshots of the game
+Here you can see some screenshots of how the game looks.
+
+We have a normal run of the first map: ![Default Map](readme_imgs/DefaultMap.png)
+
+And this is the map after killing the enemies and collecting the coins ![Default Map Finished](readme_imgs/DefaultMapFinished.png)
+
+
+And this are the game over and you won screens:
+![Game Over Screen](readme_imgs/GameOverScreen.png)
+![You Won Screen](readme_imgs/YouWonScreen.png)
+
