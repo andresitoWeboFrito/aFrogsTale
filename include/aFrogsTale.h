@@ -80,9 +80,9 @@ typedef enum
 
 typedef enum
 {
+	MainMenu,
 	PlayGame,
-	MapGenerator,
-	NoScreen
+	MapGenerator
 } GameScreen;
 
 // structs
@@ -134,6 +134,11 @@ typedef struct
 	Texture2D enemyRight;
 	Texture2D enemyDead;
 } Sprites;
+
+typedef struct
+{
+	Texture2D mainMenu;
+} ScreenSprites;
 
 typedef struct
 {

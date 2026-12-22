@@ -13,6 +13,7 @@ TODOS:
 	- move the update of the game state to somewhere else?
 	- add a pointer to each entity (player, enemy, coins, etc) with the possible animations (database like)
 	- make prettier Screens, selections and UI
+	- Separate the handling of the window from the game data / etc
 */
 
 void updateGameState(GameData *game)
@@ -51,90 +52,103 @@ void runGame(GameData *game)
 
 int main(int argc, char **argv)
 {
+	GameScreen screen = MainMenu;
+	ScreenSprites screenSprites;
+	InitWindow(1280, 720, "aFrogsTale");
+	SetTargetFPS(60);
+	// TODO: there should not be any exit key? and handle the exit from the screen / state
+	SetExitKey(KEY_E);
+
+	loadSprite(&screenSprites.mainMenu, "main_menu.png");
+	// TODO: check that the sprite is loaded
+
+	// Run the screen(mainmenu, game, mapGenerator, map executor?)
+	RunScreen(/*tbd*/);
+
+
 	GameData game;
+	// if (argc == 2)
+	// {
+	// 	game.mapPath = argv[1];
+	// 	printf("Loading the map from %s\n", game.mapPath);
+	// }
+	// else
+	// {
+	// 	game.mapPath = "maps/default.map";
+	// 	printf("No game map provided, loading the default one (at maps/default.map)\n");
+	// }
 
-	if (argc == 2)
-	{
-		game.mapPath = argv[1];
-		printf("Loading the map from %s\n", game.mapPath);
-	}
-	else
-	{
-		game.mapPath = "maps/default.map";
-		printf("No game map provided, loading the default one (at maps/default.map)\n");
-	}
+	// if (!initGame(&game))
+	// 	return 0;
 
-	if (!initGame(&game))
-		return 0;
+	// // Render the main menu screen
+	// GameScreen gameScreen = PlayGame;
+	// while (!IsKeyPressed(KEY_ENTER) && !WindowShouldClose())
+	// {
+	// 	if (IsKeyPressed(KEY_LEFT))
+	// 	{
+	// 		gameScreen = PlayGame;
+	// 	}
+	// 	else if (IsKeyPressed(KEY_RIGHT))
+	// 	{
+	// 		gameScreen = MapGenerator;
+	// 	}
+	// 	renderMenu(gameScreen);
+	// }
 
-	// Render the main menu screen
-	GameScreen gameScreen = PlayGame;
-	while (!IsKeyPressed(KEY_ENTER) && !WindowShouldClose())
-	{
-		if (IsKeyPressed(KEY_LEFT))
-		{
-			gameScreen = PlayGame;
-		}
-		else if (IsKeyPressed(KEY_RIGHT))
-		{
-			gameScreen = MapGenerator;
-		}
-		renderMenu(gameScreen);
-	}
+	// // if MapGenerator
+	// while (!WindowShouldClose() && gameScreen == MapGenerator)
+	// {
+	// 	renderMapGeneratorScreen();
+	// }
 
-	// if MapGenerator
-	while (!WindowShouldClose() && gameScreen == MapGenerator)
-	{
-		renderMapGeneratorScreen();
-	}
+	// // if Play game
+	// while (!WindowShouldClose() && gameScreen == PlayGame)
+	// {
 
-	// if Play game
-	while (!WindowShouldClose() && gameScreen == PlayGame)
-	{
+	// 	while (game.state == Playing)
+	// 	{
+	// 		// Update entities & timers
+	// 		updateTimers(&game.player, &game.enemiesData);
+	// 		updatePlayer(&game.player, &game);
+	// 		updateEnemies(&game);
+	// 		updateCoins(&game.coinsData, &game);
 
-		while (game.state == Playing)
-		{
-			// Update entities & timers
-			updateTimers(&game.player, &game.enemiesData);
-			updatePlayer(&game.player, &game);
-			updateEnemies(&game);
-			updateCoins(&game.coinsData, &game);
+	// 		// TODO move this check to its own door function?
+	// 		if (game.coinsData.remaininCoins == 0)
+	// 		{
+	// 			game.door.isOpen = true;
+	// 		}
 
-			// TODO move this check to its own door function?
-			if (game.coinsData.remaininCoins == 0)
-			{
-				game.door.isOpen = true;
-			}
+	// 		// draw each frame
+	// 		drawGame(&game);
 
-			// draw each frame
-			drawGame(&game);
+	// 		// update the animation frames
+	// 		updateAllAnimations(GetFrameTime(), &game);
 
-			// update the animation frames
-			updateAllAnimations(GetFrameTime(), &game);
+	// 		// update the game state
+	// 		updateGameState(&game);
+	// 	}
 
-			// update the game state
-			updateGameState(&game);
-		}
+	// 	// Display continue displaying the game for half a second
+	// 	while (game.finishTimer < FINISH_TIME && game.state == Died)
+	// 	{
+	// 		drawGame(&game);
+	// 		loopAnimationsAfterEnd(GetFrameTime(), &game);
+	// 		game.finishTimer += GetFrameTime();
+	// 	}
 
-		// Display continue displaying the game for half a second
-		while (game.finishTimer < FINISH_TIME && game.state == Died)
-		{
-			drawGame(&game);
-			loopAnimationsAfterEnd(GetFrameTime(), &game);
-			game.finishTimer += GetFrameTime();
-		}
-
-		if (game.state == Won)
-		{
-			// Display you Won screen
-			renderEndScreen("You Won!", GREEN, game.score);
-		}
-		else
-		{
-			// Display you died screen
-			renderEndScreen("You died", RED, game.score);
-		}
-	}
+	// 	if (game.state == Won)
+	// 	{
+	// 		// Display you Won screen
+	// 		renderEndScreen("You Won!", GREEN, game.score);
+	// 	}
+	// 	else
+	// 	{
+	// 		// Display you died screen
+	// 		renderEndScreen("You died", RED, game.score);
+	// 	}
+	// }
 
 	CloseWindow();
 	return 0;
