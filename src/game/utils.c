@@ -1,4 +1,4 @@
-#include "aFrogsTale.h"
+#include "game.h"
 
 bool isPosEqual(Position pos1, Position pos2)
 {

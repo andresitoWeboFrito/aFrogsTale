@@ -1,4 +1,4 @@
-#include "aFrogsTale.h"
+#include "game.h"
 
 // TODO:  change this so the check tile only takes what it needs
 void calcNewEnemyPos(Position playerPos, Enemy *enemy, GameData *game)

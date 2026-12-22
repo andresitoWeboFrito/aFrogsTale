@@ -1,4 +1,4 @@
-#include "aFrogsTale.h"
+#include "game.h"
 
 void updatePlayer(Player *player, GameData *game)
 {

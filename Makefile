@@ -5,18 +5,18 @@ FLAGS = -Wall -Wextra -Iinclude -g
 LIBS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC = 	src/main.c \
-		src/map.c \
-		src/render.c \
-		src/input.c \
-		src/utils.c \
-		src/combat.c  \
-		src/collisions.c \
-		src/animations.c \
-		src/animation_utils.c \
-		src/enemies.c \
-		src/init.c \
-		src/player.c \
-		src/coins.c
+		src/game/map.c \
+		src/game/render.c \
+		src/game/input.c \
+		src/game/utils.c \
+		src/game/combat.c  \
+		src/game/collisions.c \
+		src/game/animations.c \
+		src/game/animation_utils.c \
+		src/game/enemies.c \
+		src/game/init.c \
+		src/game/player.c \
+		src/game/coins.c
 
 OBJ = $(SRC:.c=.o)
 

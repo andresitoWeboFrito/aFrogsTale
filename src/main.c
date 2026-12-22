@@ -65,7 +65,6 @@ int main(int argc, char **argv)
 	// Run the screen(mainmenu, game, mapGenerator, map executor?)
 	RunScreen(/*tbd*/);
 
-
 	GameData game;
 	// if (argc == 2)
 	// {

@@ -1,4 +1,4 @@
-#include "aFrogsTale.h"
+#include "game.h"
 
 // load a map from memory
 char **loadMap(const char *path)

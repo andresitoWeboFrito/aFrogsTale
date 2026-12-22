@@ -1,4 +1,4 @@
-#include "aFrogsTale.h"
+#include "game.h"
 
 void renderBackground(char **map, const Sprites *sprites)
 {

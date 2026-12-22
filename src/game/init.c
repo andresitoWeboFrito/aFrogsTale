@@ -1,4 +1,4 @@
-#include "aFrogsTale.h"
+#include "game.h"
 
 bool initGame(GameData *game)
 {

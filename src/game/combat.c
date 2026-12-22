@@ -1,4 +1,4 @@
-#include "aFrogsTale.h"
+#include "game.h"
 
 // TODO: right now the attack direction will only be left or right
 void playerAttack(Player *player, AnimationInstance *liveAnimations, const AnimationsDatabase *animationDB)
