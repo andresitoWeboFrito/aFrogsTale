@@ -5,6 +5,7 @@ FLAGS = -Wall -Wextra -Iinclude -g
 LIBS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC = 	src/main.c \
+		src/screens.c \
 		src/game/map.c \
 		src/game/render.c \
 		src/game/input.c \
@@ -16,7 +17,8 @@ SRC = 	src/main.c \
 		src/game/enemies.c \
 		src/game/init.c \
 		src/game/player.c \
-		src/game/coins.c
+		src/game/coins.c \
+		src/main_menu/main_menu.c
 
 OBJ = $(SRC:.c=.o)
 
