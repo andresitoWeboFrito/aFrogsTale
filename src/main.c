@@ -34,7 +34,7 @@ int main(int argc, char **argv)
 		// called once with the screen to run??
 		runScreen(&data);
 		// Draw from inside or outside?
-
+		
 
 		// handle the screen change??
 		if (data.nextScreen != NoScreen)

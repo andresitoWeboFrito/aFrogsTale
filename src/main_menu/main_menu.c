@@ -15,13 +15,13 @@ void renderMainMenu(Texture2D *mainMenu, MenuOptions option)
 	else if (option == OptionMapGenerator)
 	{
 		// paint box over the map genrator option
-		Rectangle selectedRec = {520 - (padding/2), 552 - (padding/2), 663 + padding, 88 + padding};
+		Rectangle selectedRec = {520 - (padding / 2), 552 - (padding / 2), 663 + padding, 88 + padding};
 		DrawRectangleLinesEx(selectedRec, 3, GREEN);
 	}
 	// for OptionNone do neither of those
 }
 
-void runMainMenu()
+void runMainMenu(AppData *data)
 {
 	// Create init main menu func?
 	Texture2D mainMenu;
@@ -29,7 +29,7 @@ void runMainMenu()
 	MenuOptions option = OptionNone;
 
 	// TODO: check this exit condition
-	while ((!IsKeyPressed(KEY_ESCAPE)) && (!IsKeyPressed(KEY_ENTER) || option == OptionNone))
+	while (!IsKeyPressed(KEY_ENTER) || option == OptionNone)
 	{
 		// Allow to select options
 		if (IsKeyPressed(KEY_LEFT))
@@ -44,16 +44,17 @@ void runMainMenu()
 		BeginDrawing();
 		ClearBackground(BLACK);
 		renderMainMenu(&mainMenu, option);
-		// TODO: render function with a box in the selecte option
 		EndDrawing();
 	}
 
-	if (IsKeyPressed(KEY_ESCAPE))
+	if (option == OptionGame)
 	{
-		printf("exited because of esc\n");
+		data->nextScreen = PlayGame;
 	}
-	else
+	else // option == OptionMapGenerator
 	{
-		printf("Exited because enter\n");
+		data->nextScreen = MapGenerator;
 	}
+
+	changeScreen(data);
 }
