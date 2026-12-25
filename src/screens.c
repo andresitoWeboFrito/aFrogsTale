@@ -31,7 +31,7 @@ void runScreen(AppData *data)
 	}
 	else if (data->currentScreen == PlayGame)
 	{
-		// tbd
+		runGame(data);
 	}
 	// else if()...
 }

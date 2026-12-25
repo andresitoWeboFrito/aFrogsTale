@@ -18,6 +18,7 @@ SRC = 	src/main.c \
 		src/game/init.c \
 		src/game/player.c \
 		src/game/coins.c \
+		src/game/game.c \
 		src/main_menu/main_menu.c \
 		src/map_generator/generator.c
 

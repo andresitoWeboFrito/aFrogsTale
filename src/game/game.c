@@ -1,4 +1,5 @@
 #include "game.h"
+#include "aFrogsTale.h"
 
 void updateGameState(GameData *game)
 {
@@ -29,8 +30,19 @@ void drawGame(const GameData *game)
 	EndDrawing();
 }
 
-void runGame(GameData *game)
+void runGame(AppData *data)
 {
+	while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))
+	{
+		BeginDrawing();
+		ClearBackground(BLACK);
+		DrawText("Game currently not playable!", 0, 0, FONT_SIZE, WHITE);
+		EndDrawing();
+	}
+
+	data->nextScreen = MainMenu;
+	changeScreen(data);
+
 	// This needs to be adapted to the screen handler ike argc is not beign passed here
 	// if (argc == 2)
 	// {

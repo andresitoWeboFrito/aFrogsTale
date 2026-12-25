@@ -15,7 +15,7 @@ void renderGenerator()
 
 void runGenerator(AppData *data)
 {
-	while (!IsKeyPressed(KEY_ESCAPE))
+	while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))
 	{
 		renderGenerator(); // rename to draw bc includes beginDrawing and end Drawing?
 	}

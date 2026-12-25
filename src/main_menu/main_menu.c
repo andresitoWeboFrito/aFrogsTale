@@ -29,7 +29,7 @@ void runMainMenu(AppData *data)
 	MenuOptions option = OptionNone;
 
 	// TODO: check this exit condition
-	while (!IsKeyPressed(KEY_ENTER) || option == OptionNone)
+	while (!WindowShouldClose() && (!IsKeyPressed(KEY_ENTER) || option == OptionNone))
 	{
 		// Allow to select options
 		if (IsKeyPressed(KEY_LEFT))

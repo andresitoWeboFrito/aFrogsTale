@@ -4,6 +4,7 @@
 /******************************************************************************
  * Includes
  ******************************************************************************/
+#include "common.h"
 #include "raylib.h"
 
 #include <stdio.h>
@@ -291,5 +292,8 @@ void setPlayerAnimation(Player *player, const AnimationsDatabase *db);
 void updateCoins(CoinsData *coinsData, GameData *game);
 void changeCoinState(Coin *coin, CoinState newState);
 void setCoinAnimation(Coin *coin, const AnimationsDatabase *db);
+
+/* Functions of game.c */
+void runGame(AppData *data);
 
 #endif // GAME_H
