@@ -13,6 +13,11 @@ void renderGenerator()
 	EndDrawing();
 }
 
+void loadGeneratorSprites()
+{
+	// currently do nothing!
+}
+
 void runGenerator(AppData *data)
 {
 	while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))

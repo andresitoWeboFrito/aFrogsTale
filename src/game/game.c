@@ -1,6 +1,8 @@
 #include "game.h"
 #include "aFrogsTale.h"
 
+static GameData gameData;
+
 void updateGameState(GameData *game)
 {
 	if (game->player.state == PlayerDead)
@@ -30,45 +32,51 @@ void drawGame(const GameData *game)
 	EndDrawing();
 }
 
+void loadGameSprites()
+{
+	loadAllSpritesAndAnimations(&gameData.sprites, &gameData.animationsDataBase);
+	// if (!loadAllSpritesAndAnimations(&game->sprites, &game->animationsDataBase))
+	//	return false;
+}
+
 void runGame(AppData *data)
 {
-	GameData game;
-	if (!initGame(&game, data->mapPath))
+	if (!initGame(&gameData, data->mapPath))
 		return;
 
 	while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))
 	{
-		if (game.state == Playing)
+		if (gameData.state == Playing)
 		{
 			// Update entities & timers
-			updateTimers(&game.player, &game.enemiesData);
-			updatePlayer(&game.player, &game);
-			updateEnemies(&game);
-			updateCoins(&game.coinsData, &game);
+			updateTimers(&gameData.player, &gameData.enemiesData);
+			updatePlayer(&gameData.player, &gameData);
+			updateEnemies(&gameData);
+			updateCoins(&gameData.coinsData, &gameData);
 
 			// TODO move this check to its own door function?
-			if (game.coinsData.remaininCoins == 0)
+			if (gameData.coinsData.remaininCoins == 0)
 			{
-				game.door.isOpen = true;
+				gameData.door.isOpen = true;
 			}
 			// draw each frame
-			drawGame(&game);
+			drawGame(&gameData);
 
 			// update the animation frames
-			updateAllAnimations(GetFrameTime(), &game);
+			updateAllAnimations(GetFrameTime(), &gameData);
 
-			// update the game state
-			updateGameState(&game);
+			// update the gameData state
+			updateGameState(&gameData);
 		}
-		else if (game.state == Won)
+		else if (gameData.state == Won)
 		{
 			// Display you Won screen
-			renderEndScreen("You Won!", GREEN, game.score); // rename to draw?
+			renderEndScreen("You Won!", GREEN, gameData.score); // rename to draw?
 		}
 		else // died
 		{
 			// Display you died screen
-			renderEndScreen("You died", RED, game.score); // rename to draw?
+			renderEndScreen("You died", RED, gameData.score); // rename to draw?
 		}
 	}
 

@@ -22,10 +22,6 @@ bool initGame(GameData *game, const char *mapPath)
 	parseMap(game);
 
 	SetWindowSize(game->mapWidth * SPRITE_SIZE, (game->mapHeigth + 1.5) * SPRITE_SIZE);
-
-	if (!loadAllSpritesAndAnimations(&game->sprites, &game->animationsDataBase))
-		return false;
-
 	return true;
 }
 

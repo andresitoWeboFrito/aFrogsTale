@@ -1,5 +1,7 @@
 #include "aFrogsTale.h"
 
+static MainMenuData menuData;
+
 void renderMainMenu(Texture2D *mainMenu, MenuOptions option)
 {
 	DrawTexture(*mainMenu, 0, 0, WHITE);
@@ -21,11 +23,13 @@ void renderMainMenu(Texture2D *mainMenu, MenuOptions option)
 	// for OptionNone do neither of those
 }
 
+void loadMainMenuSprites()
+{
+	loadSprite(&menuData.menuSprite, "main_menu.png");
+}
+
 void runMainMenu(AppData *data)
 {
-	// Create init main menu func?
-	Texture2D mainMenu;
-	loadSprite(&mainMenu, "main_menu.png");
 	MenuOptions option = OptionNone;
 
 	// TODO: check this exit condition
@@ -43,7 +47,7 @@ void runMainMenu(AppData *data)
 
 		BeginDrawing();
 		ClearBackground(BLACK);
-		renderMainMenu(&mainMenu, option);
+		renderMainMenu(&menuData.menuSprite, option);
 		EndDrawing();
 	}
 

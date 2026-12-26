@@ -24,10 +24,16 @@ typedef enum
  * Structs
  ******************************************************************************/
 
+typedef struct
+{
+	Texture2D menuSprite;
+} MainMenuData;
+
 /******************************************************************************
  * Functions
  ******************************************************************************/
 /* Functios of main_menu.c*/
 void runMainMenu(AppData *data);
+void loadMainMenuSprites();
 
 #endif // MAIN_MENU_H

@@ -19,6 +19,14 @@ TODOS:
 	- unload everything after a scene has ended OR only load the sprites once (main title and so)
 */
 
+// TODO: make this a bool bc the loading of the sprites can fail!
+void loadSprites()
+{
+	loadMainMenuSprites();
+	loadGameSprites();
+	loadGeneratorSprites();
+}
+
 int main(int argc, char **argv)
 {
 	AppData data;
@@ -41,6 +49,8 @@ int main(int argc, char **argv)
 		data.mapPath = "maps/default.map";
 		printf("No game map provided, loading the default one (at maps/default.map)\n");
 	}
+	// Do I need an init function?
+	loadSprites();
 
 	// Run the screen(mainmenu, game, mapGenerator, map executor?)
 	while (!WindowShouldClose())
