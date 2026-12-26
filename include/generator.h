@@ -24,6 +24,6 @@
 /* Functios of generator.c*/
 void runGenerator(AppData *data);
 void renderGenerator();
-void loadGeneratorSprites();
+bool loadGeneratorSprites();
 
 #endif // GENERATOR_H

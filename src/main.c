@@ -15,16 +15,21 @@ TODOS:
 	- make prettier Screens, selections and UI
 	- Separate the handling of the window from the game data / etc
 	- add a map selector
-	- add a map editor 
+	- add a map editor
 	- unload everything after a scene has ended OR only load the sprites once (main title and so)
 */
 
-// TODO: make this a bool bc the loading of the sprites can fail!
-void loadSprites()
+bool loadSprites()
 {
-	loadMainMenuSprites();
-	loadGameSprites();
-	loadGeneratorSprites();
+
+	if (!loadMainMenuSprites())
+		return false;
+	else if (!loadGameSprites())
+		return false;
+	else if (!loadGeneratorSprites())
+		return false;
+	else
+		return true;
 }
 
 int main(int argc, char **argv)
@@ -50,7 +55,10 @@ int main(int argc, char **argv)
 		printf("No game map provided, loading the default one (at maps/default.map)\n");
 	}
 	// Do I need an init function?
-	loadSprites();
+	if (!loadSprites())
+	{
+		printf("%sCouldn't load the game sprites!\n%s", TERM_RED, TERM_RESET);
+	}
 
 	// Run the screen(mainmenu, game, mapGenerator, map executor?)
 	while (!WindowShouldClose())

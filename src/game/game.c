@@ -32,11 +32,9 @@ void drawGame(const GameData *game)
 	EndDrawing();
 }
 
-void loadGameSprites()
+bool loadGameSprites()
 {
-	loadAllSpritesAndAnimations(&gameData.sprites, &gameData.animationsDataBase);
-	// if (!loadAllSpritesAndAnimations(&game->sprites, &game->animationsDataBase))
-	//	return false;
+	return loadAllSpritesAndAnimations(&gameData.sprites, &gameData.animationsDataBase);
 }
 
 void runGame(AppData *data)
@@ -68,6 +66,7 @@ void runGame(AppData *data)
 			// update the gameData state
 			updateGameState(&gameData);
 		}
+		// TODO add a couple secs of rendering the animations after player death/ win????
 		else if (gameData.state == Won)
 		{
 			// Display you Won screen
@@ -83,15 +82,6 @@ void runGame(AppData *data)
 	data->nextScreen = MainMenu;
 	changeScreen(data);
 
-	// // if Play game
-	// while (!WindowShouldClose() && gameScreen == PlayGame)
-	// {
-
-	// 	while (game.state == Playing)
-	// 	{
-
-	// 	}
-
 	// 	// Display continue displaying the game for half a second
 	// 	while (game.finishTimer < FINISH_TIME && game.state == Died)
 	// 	{
@@ -100,13 +90,4 @@ void runGame(AppData *data)
 	// 		game.finishTimer += GetFrameTime();
 	// 	}
 
-	// 	if (game.state == Won)
-	// 	{
-	// 		// Display you Won screen
-	// 		renderEndScreen("You Won!", GREEN, game.score);
-	// 	}
-	// 	else
-	// 	{
-	//
-	// }
 }

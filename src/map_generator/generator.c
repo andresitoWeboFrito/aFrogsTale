@@ -13,9 +13,10 @@ void renderGenerator()
 	EndDrawing();
 }
 
-void loadGeneratorSprites()
+bool loadGeneratorSprites()
 {
 	// currently do nothing!
+	return true;
 }
 
 void runGenerator(AppData *data)

@@ -23,9 +23,9 @@ void renderMainMenu(Texture2D *mainMenu, MenuOptions option)
 	// for OptionNone do neither of those
 }
 
-void loadMainMenuSprites()
+bool loadMainMenuSprites()
 {
-	loadSprite(&menuData.menuSprite, "main_menu.png");
+	return loadSprite(&menuData.menuSprite, "main_menu.png");
 }
 
 void runMainMenu(AppData *data)

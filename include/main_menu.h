@@ -34,6 +34,6 @@ typedef struct
  ******************************************************************************/
 /* Functios of main_menu.c*/
 void runMainMenu(AppData *data);
-void loadMainMenuSprites();
+bool loadMainMenuSprites();
 
 #endif // MAIN_MENU_H
