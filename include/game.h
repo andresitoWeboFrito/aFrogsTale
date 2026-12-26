@@ -27,14 +27,6 @@
 #define DEFAULT_FRAME_TIME 0.2f
 #define FAST_FRAME_TIME 0.1f
 #define FINISH_TIME 0.5f
-#define FONT_SIZE 20
-#define BIG_FONT_SIZE 40
-
-// escape codes for printf
-#define TERM_GREEN "\033[32m"
-#define TERM_RED "\033[31m"
-#define TERM_YELLOW "\033[33m"
-#define TERM_RESET "\033[0m"
 
 typedef void (*EventCallback)(const void *, void *);
 
@@ -197,7 +189,7 @@ typedef struct
 typedef struct
 {
 	char **map;
-	char *mapPath;
+	const char *mapPath;
 	size_t mapWidth;
 	size_t mapHeigth;
 	Player player;
@@ -240,8 +232,6 @@ void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites);
 void renderAnimation(const AnimationInstance *animation, Position pos);
 void renderCounters(const GameData *game);
 void renderEndScreen(char *msg, Color color, size_t score);
-void renderMenu();
-void renderMapGeneratorScreen();
 
 /* Functions of input.c */
 void checkPressedKeys(GameData *game);
@@ -277,7 +267,7 @@ void changeEnemyState(Enemy *enemy, EnemyState newState);
 void setEnemyAnimation(Enemy *enemy, const AnimationsDatabase *db);
 
 /* Fucntions of init.c */
-bool initGame(GameData *game);
+bool initGame(GameData *game, const char *mapPath);
 void initAnimation(AnimationInstance *animation, AnimationData *animData, EventCallback callback);
 void initPlayer(Player *player);
 void addEnemy(EnemiesData *enemiesData, Position pos, AnimationsDatabase *animationDB);

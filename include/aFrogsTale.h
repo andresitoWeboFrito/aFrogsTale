@@ -27,5 +27,6 @@
 /* Functions of screens.c */
 void runScreen(AppData *data);
 void changeScreen(AppData *data);
+void cleanScreen(Screens current);
 
 #endif // A_FROGS_TALE_H

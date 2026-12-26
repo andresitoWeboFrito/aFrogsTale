@@ -8,6 +8,16 @@
 /******************************************************************************
  * Defines
  ******************************************************************************/
+#define FONT_SIZE 20
+#define BIG_FONT_SIZE 40
+#define WINDOW_WIDTH 1280
+#define WINDOW_HEIGHT 720
+
+// escape codes for printf
+#define TERM_GREEN "\033[32m"
+#define TERM_RED "\033[31m"
+#define TERM_YELLOW "\033[33m"
+#define TERM_RESET "\033[0m"
 
 /******************************************************************************
  * Enums
@@ -27,6 +37,8 @@ typedef struct
 {
 	Screens currentScreen;
 	Screens nextScreen;
+	char *mapPath;
+	// map Path?
 } AppData;
 
 #endif // COMMON_H

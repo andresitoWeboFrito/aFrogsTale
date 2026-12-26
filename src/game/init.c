@@ -1,7 +1,8 @@
 #include "game.h"
 
-bool initGame(GameData *game)
+bool initGame(GameData *game, const char *mapPath)
 {
+	game->mapPath = mapPath;
 	game->map = loadMap(game->mapPath);
 	if (!game->map)
 	{
@@ -20,11 +21,10 @@ bool initGame(GameData *game)
 
 	parseMap(game);
 
-	InitWindow(game->mapWidth * SPRITE_SIZE, (game->mapHeigth + 1.5) * SPRITE_SIZE, "aFrogsTale");
+	SetWindowSize(game->mapWidth * SPRITE_SIZE, (game->mapHeigth + 1.5) * SPRITE_SIZE);
+
 	if (!loadAllSpritesAndAnimations(&game->sprites, &game->animationsDataBase))
 		return false;
-
-	SetTargetFPS(GAME_SPEED);
 
 	return true;
 }

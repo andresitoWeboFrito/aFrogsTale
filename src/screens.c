@@ -4,6 +4,11 @@ void changeScreen(AppData *data)
 {
 	// I need to know the current screen to know what to clean?
 	// it is not the same to clean the game than the main screen
+	if (data->currentScreen == PlayGame)
+	{
+		// resize to the default size
+		SetWindowSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+	}
 
 	// stop the current screen?
 	// clean the actual screen
@@ -11,8 +16,6 @@ void changeScreen(AppData *data)
 	// if the transition is allowed?
 	data->currentScreen = data->nextScreen;
 	data->nextScreen = NoScreen;
-	// init the next screen? or is that
-	// running the next screen from here?
 }
 
 void runScreen(AppData *data)
@@ -38,6 +41,12 @@ void runScreen(AppData *data)
 
 void cleanScreen(Screens current)
 {
-	// I suposse I need a func to clean the allocated resources (sprites, map, etc)
-	// Mainly for the game
+	if (current == PlayGame)
+	{
+		// this one needs for sure clean up. at least for the map
+	}
+	else
+	{
+		// no cleanup needed for the rest?
+	}
 }

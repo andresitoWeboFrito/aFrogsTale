@@ -14,6 +14,9 @@ TODOS:
 	- add a pointer to each entity (player, enemy, coins, etc) with the possible animations (database like)
 	- make prettier Screens, selections and UI
 	- Separate the handling of the window from the game data / etc
+	- add a map selector
+	- add a map editor 
+	- unload everything after a scene has ended OR only load the sprites once (main title and so)
 */
 
 int main(int argc, char **argv)
@@ -28,26 +31,23 @@ int main(int argc, char **argv)
 	data.currentScreen = MainMenu;
 	data.nextScreen = NoScreen;
 
+	if (argc == 2)
+	{
+		data.mapPath = argv[1];
+		printf("Loading the map from %s\n", data.mapPath);
+	}
+	else
+	{
+		data.mapPath = "maps/default.map";
+		printf("No game map provided, loading the default one (at maps/default.map)\n");
+	}
+
 	// Run the screen(mainmenu, game, mapGenerator, map executor?)
 	while (!WindowShouldClose())
 	{
 		// called once with the screen to run??
 		runScreen(&data);
-		// Draw from inside or outside?
-		
-
-		// handle the screen change??
-		if (data.nextScreen != NoScreen)
-		{
-			// unload the old screen?
-			// change to the new screen
-			// init the new screen?
-		}
-
 	}
-
-	GameData game;
-
 	CloseWindow();
 	return 0;
 }
