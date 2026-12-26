@@ -1,4 +1,4 @@
-#include "mapGenerator.h"
+#include "generator.h"
 
 char **initMap(size_t x, size_t y)
 {
@@ -126,6 +126,43 @@ void addItems(char *tile, Expectation *player, Expectation *enemies, Expectation
 bool expectationFulfilled(const Expectation *expect)
 {
 	if (expect->currently == expect->expected)
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
+bool askForUnsignedInt(char *cue, unsigned int *n)
+{
+	char *line = NULL;
+	size_t lineSize = 0;
+
+	printf("%s", cue);
+	if (getline(&line, &lineSize, stdin) == -1)
+	{
+		// reading line failed
+		free(line);
+		return false;
+	}
+
+	// check if the number is positive
+	size_t i = 0;
+	while (line[i] && line[i] != '-')
+	{
+		i++;
+	}
+	if (line[i] == '-')
+	{
+		// number is negative
+		free(line);
+		return (false);
+	}
+	*n = atoi(line);
+	free(line);
+	if (*n > 0)
 	{
 		return true;
 	}

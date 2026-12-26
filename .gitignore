@@ -3,3 +3,4 @@ include/raylib
 aFrogsTale
 mapGenerator/mapGenerator
 *tar.gz
+maps/generated/

@@ -5,6 +5,9 @@
  * Includes
  ******************************************************************************/
 #include "common.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
 
 /******************************************************************************
  * Defines
@@ -17,13 +20,37 @@
 /******************************************************************************
  * Structs
  ******************************************************************************/
-
+typedef struct
+{
+	size_t expected;
+	size_t currently;
+} Expectation;
+typedef struct
+{
+	unsigned int x;
+	unsigned int y;
+	char **map;
+	Expectation player;
+	Expectation enemies;
+	Expectation coins;
+	Expectation door;
+} MapData;
 /******************************************************************************
  * Functions
  ******************************************************************************/
-/* Functios of generator.c*/
+/* Functios of generator.c */
 void runGenerator(AppData *data);
-void renderGenerator();
+void drawGenerator();
 bool loadGeneratorSprites();
+bool generateMap();
+
+/* Functinos of generator_utils.c */
+/* utils.c */
+char **initMap(size_t x, size_t y);
+void addWalls(MapData *mapData);
+void saveMap(const MapData *mapData, const char *fileName);
+void addItems(char *tile, Expectation *player, Expectation *enemies, Expectation *coins, Expectation *door);
+bool expectationFulfilled(const Expectation *expect);
+bool askForUnsignedInt(char *cue, unsigned int *n);
 
 #endif // GENERATOR_H

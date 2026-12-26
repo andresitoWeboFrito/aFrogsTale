@@ -19,7 +19,8 @@ SRC = 	src/main.c \
 		src/game/coins.c \
 		src/game/game.c \
 		src/main_menu/main_menu.c \
-		src/map_generator/generator.c
+		src/map_generator/generator.c \
+		src/map_generator/generator_utils.c
 
 OBJ = $(SRC:.c=.o)
 
