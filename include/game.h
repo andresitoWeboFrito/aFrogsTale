@@ -21,7 +21,6 @@
 #define MAX_COINS 100 // TODO: all of these should use dinamyc memory instead?
 #define MAX_ENEMIES 100
 #define MOVEMENT_TIMER 0.2f
-#define GAME_SPEED 60
 #define ANIMATION_SPEED 12
 #define ENEMY_MOVEMENT_TIMER 1.5f // this is one movement every 1,5 seconds
 #define DEFAULT_FRAME_TIME 0.2f
@@ -233,9 +232,6 @@ void renderAnimation(const AnimationInstance *animation, Position pos);
 void renderCounters(const GameData *game);
 void renderEndScreen(char *msg, Color color, size_t score);
 
-/* Functions of input.c */
-void checkPressedKeys(GameData *game);
-
 /* Functions of utils.c */
 bool isPosEqual(Position pos1, Position pos2);
 Position calcNewPosition(Position oldPos, Direction direction);
@@ -245,7 +241,6 @@ void calcMovementDirections(Position endPos, Position initialPos, Direction *lon
 double calcDistance(Position pos1, Position pos2);
 
 /* Functions of combat.c */
-void playerAttack(Player *player, AnimationInstance *liveAnimations, const AnimationsDatabase *animationDB);
 Enemy *findAttackedEnemy(Position playerPos, Direction attackDir, EnemiesData *enemiesData);
 void onPlayerStrikeFrame(const void *owner, void *gameData);
 void onEnemyStrikeFrame(const void *owner, void *gameData);
@@ -277,6 +272,7 @@ void addCoin(CoinsData *coinsData, Position pos);
 void updatePlayer(Player *player, GameData *game);
 void changePlayerState(Player *player, PlayerState newState);
 void setPlayerAnimation(Player *player, const AnimationsDatabase *db);
+void checkInput(GameData *game);
 
 /* Functions of coins.c */
 void updateCoins(CoinsData *coinsData, GameData *game);

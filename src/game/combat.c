@@ -1,17 +1,5 @@
 #include "game.h"
 
-// TODO: right now the attack direction will only be left or right
-void playerAttack(Player *player, AnimationInstance *liveAnimations, const AnimationsDatabase *animationDB)
-{
-	if (player->lookDir == Right)
-	{
-		// player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackRight, player, onPlayerStrikeFrame);
-	}
-	else
-	{
-		// player->animation = addAnimation(liveAnimations, &animationDB->PlayerBasicAttackLeft, player, onPlayerStrikeFrame);
-	}
-}
 Enemy *findAttackedEnemy(Position playerPos, Direction attackDir, EnemiesData *enemiesData)
 {
 	Enemy *attackedEnemy = NULL;

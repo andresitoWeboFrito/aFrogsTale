@@ -98,8 +98,8 @@ void renderEnemies(const EnemiesData *enemiesData, const Sprites *sprites)
 
 void renderCounters(const GameData *game)
 {
-	char *score = TextFormat("Score %04lu", game->score);
-	char *lives = TextFormat("Lives %d", game->player.lives);
+	const char *score = TextFormat("Score %04lu", game->score);
+	const char *lives = TextFormat("Lives %d", game->player.lives);
 	int screenWidth = GetScreenWidth();
 	int scoreWidth = MeasureText(score, FONT_SIZE);
 	int livesWidth = MeasureText(lives, FONT_SIZE);
@@ -110,7 +110,7 @@ void renderCounters(const GameData *game)
 
 void renderEndScreen(char *msg, Color color, size_t score)
 {
-	char *scoreText = TextFormat("Score %04lu", score);
+	const char *scoreText = TextFormat("Score %04lu", score);
 	int scoreLen = MeasureText(scoreText, FONT_SIZE);
 	int msgLen = MeasureText(msg, FONT_SIZE);
 	int screenWidth = GetScreenWidth();
@@ -122,48 +122,3 @@ void renderEndScreen(char *msg, Color color, size_t score)
 	DrawText(scoreText, (screenWidth - scoreLen) / 2, screenHeigth * 3 / 4, FONT_SIZE, WHITE);
 	EndDrawing();
 }
-
-// void renderMenu(Screens selectedScreen)
-// {
-// 	char *title = "A Frogs Tale\0";
-// 	char *play = "Play  Game\0";
-// 	char *mapGen = "Map Generator\0";
-
-// 	int titleLen = MeasureText(title, BIG_FONT_SIZE);
-// 	int playLen = MeasureText(play, FONT_SIZE);
-// 	int mapGenLen = MeasureText(mapGen, FONT_SIZE);
-// 	int screenWidth = GetScreenWidth();
-// 	int screenHeigth = GetScreenHeight();
-
-// 	BeginDrawing();
-// 	ClearBackground(BLACK);
-// 	DrawText(title, (screenWidth - titleLen) / 2, screenHeigth / 3, BIG_FONT_SIZE, WHITE);
-// 	DrawText(play, (screenWidth - playLen) / 4, screenHeigth * 3 / 4, FONT_SIZE, WHITE);
-// 	DrawText(mapGen, (screenWidth - mapGenLen) * 3 / 4, screenHeigth * 3 / 4, FONT_SIZE, WHITE);
-
-// 	if (selectedScreen == PlayGame)
-// 	{
-// 		Rectangle selectedBox = {(screenWidth - playLen) / 4 - 10, screenHeigth * 3 / 4 - 10, playLen + 20, FONT_SIZE + 20};
-// 		DrawRectangleLinesEx(selectedBox, 3, GREEN);
-// 	}
-// 	else if (selectedScreen == MapGenerator)
-// 	{
-// 		Rectangle selectedBox = {(screenWidth - mapGenLen) * 3 / 4 - 10, screenHeigth * 3 / 4 - 10, mapGenLen + 20, FONT_SIZE + 20};
-// 		DrawRectangleLinesEx(selectedBox, 3, GREEN);
-// 	}
-
-// 	EndDrawing();
-// }
-
-// void renderMapGeneratorScreen()
-// {
-// 	char *text = "Map Generator is not yet available :(\0";
-// 	int textLen = MeasureText(text, FONT_SIZE);
-// 	int screenWidth = GetScreenWidth();
-// 	int screenHeigth = GetScreenHeight();
-
-// 	BeginDrawing();
-// 	ClearBackground(BLACK);
-// 	DrawText(text, (screenWidth - textLen) / 2, screenHeigth / 2, FONT_SIZE, WHITE);
-// 	EndDrawing();
-// }

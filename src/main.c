@@ -39,7 +39,7 @@ int main(int argc, char **argv)
 	// init the thingis from main
 	InitWindow(1280, 720, "aFrogsTale");
 	SetExitKey(KEY_E);
-	SetTargetFPS(60);
+	SetTargetFPS(GAME_SPEED);
 	// TODO: there should not be any exit key? and handle the exit from the screen / state
 	data.currentScreen = MainMenu;
 	data.nextScreen = NoScreen;

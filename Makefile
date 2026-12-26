@@ -8,7 +8,6 @@ SRC = 	src/main.c \
 		src/screens.c \
 		src/game/map.c \
 		src/game/render.c \
-		src/game/input.c \
 		src/game/utils.c \
 		src/game/combat.c  \
 		src/game/collisions.c \

@@ -12,6 +12,8 @@
 #define BIG_FONT_SIZE 40
 #define WINDOW_WIDTH 1280
 #define WINDOW_HEIGHT 720
+#define GAME_SPEED 60
+
 
 // escape codes for printf
 #define TERM_GREEN "\033[32m"
