@@ -31,7 +31,7 @@ At the moment only the play game is available. The Map Generator will take you t
 The game can be played by launching the linux executable with ```./aFrogsTale ```
 - Use WASD keys to move our samurai frog.
 - Use the Space key to attack at the enemies.
-- Enemyes hurt you if you touch them, be careful!
+- Enemies hurt you if you touch them, be careful!
 - Close the game by pressing Esc or the 'x' button on the window
 - Collect all the coins and head to the door to win the game!
 
@@ -40,6 +40,7 @@ The games reads and loads the map called "default.map" in the maps folder. Feel 
 Ps: Now you can directly load your own game map by passing its path when executing the game like this: ``` ./aFrogsTale "path/to/your/map" ``` If you don't provide any map, the default one will be loaded.
 
 Go and have some fun!
+
 
 
 ## Map Generator

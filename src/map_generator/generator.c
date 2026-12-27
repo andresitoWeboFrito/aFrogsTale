@@ -1,5 +1,7 @@
 #include "aFrogsTale.h"
 
+static MapData mapData;
+
 void drawGenerator()
 {
 	char *text = "Follow the instructions in the shell\n";
@@ -25,29 +27,32 @@ bool loadGeneratorSprites()
 
 bool generateMap()
 {
+	unsigned int difficulty = 0;
+	mapData.x = 0;
+	mapData.y = 0;
 
-	MapData mapData;
-	unsigned int difficulty;
+	while (!askForUnsignedInt("Input the map witdth: ", &mapData.x) || mapData.x < 5)
+	{
+		printf("Invalid input! Has to be a number greater than 4 \n");
+	}
+	while (!askForUnsignedInt("Input the map height: ", &mapData.y) || mapData.y < 5)
+	{
+		printf("Invalid input! Has to be a number greater than 4\n");
+	}
+	while (!askForUnsignedInt("How hard do you want it to be? (0/1/2 = Easy/Medium/Hard): ", &difficulty) || difficulty >= 3)
+	{
+		printf("Invalid input! Has to be a number between 0 and 2 (included)\n");
+	}
 
-	// TODO: add +2 to x and y to already leave space for the outer walls?
-	while (!askForUnsignedInt("Input the map witdth: ", &mapData.x))
-	{
-		printf("Invalid input! Has to be a number greater than 0\n");
-	}
-	while (!askForUnsignedInt("Input the map height: ", &mapData.y))
-	{
-		printf("Invalid input! Has to be a number greater than 0\n");
-	}
-	while (!askForUnsignedInt("How hard do you want it to be? (0/1/2 = Easy/Medium/Hard): ", &difficulty))
-	{
-		printf("Invalid input! Has to be a number greater than 0\n");
-	}
+	// add extra space for the outer walls
+	mapData.x += 2;
+	mapData.y += 2;
 
 	mapData.map = initMap(mapData.x, mapData.y);
 	if (mapData.map != NULL)
 	{
 		setExpectations(&mapData, difficulty);
-		addWalls(&mapData);
+		fillMap(&mapData);
 		if (!saveMap(&mapData, "maps/generated/generated.map"))
 			return false;
 		return true;
@@ -78,8 +83,14 @@ void runGenerator(AppData *data)
 
 	// while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))
 	// {
-	// 	drawGenerator(); 
+	// 	drawGenerator();
 	// }
 	data->nextScreen = MainMenu;
 	changeScreen(data);
+}
+
+void cleanGenerator()
+{
+	freeMap(mapData.map);
+	mapData.map = NULL;
 }

@@ -94,3 +94,9 @@ void runGame(AppData *data)
 	// 		game.finishTimer += GetFrameTime();
 	// 	}
 }
+
+void cleanGame()
+{
+	freeMap(gameData.map);
+	gameData.map = NULL;
+}

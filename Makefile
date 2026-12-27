@@ -6,6 +6,7 @@ LIBS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC = 	src/main.c \
 		src/screens.c \
+		src/common.c \
 		src/game/map.c \
 		src/game/render.c \
 		src/game/utils.c \

@@ -45,11 +45,12 @@ void runGenerator(AppData *data);
 void drawGenerator();
 bool loadGeneratorSprites();
 bool generateMap();
+void cleanGenerator();
 
 /* Functinos of generator_utils.c */
 /* utils.c */
 char **initMap(size_t x, size_t y);
-void addWalls(MapData *mapData);
+void fillMap(MapData *mapData);
 bool saveMap(const MapData *mapData, const char *fileName);
 void addItems(char *tile, Expectation *player, Expectation *enemies, Expectation *coins, Expectation *door);
 bool expectationFulfilled(const Expectation *expect);

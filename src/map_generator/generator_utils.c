@@ -26,12 +26,12 @@ char **initMap(size_t x, size_t y)
 				map[i] = line;
 			}
 		}
-		map[y + 1] = NULL;
+		map[y] = NULL;
 		return map;
 	}
 }
 
-void addWalls(MapData *mapData)
+void fillMap(MapData *mapData)
 {
 	// add the top row of walls
 	for (size_t i = 0; i < mapData->x; i++)
@@ -147,6 +147,7 @@ bool askForUnsignedInt(char *cue, unsigned int *n)
 {
 	char *line = NULL;
 	size_t lineSize = 0;
+	int wholeN = 0;
 
 	printf("%s", cue);
 	if (getline(&line, &lineSize, stdin) == -1)
@@ -155,11 +156,11 @@ bool askForUnsignedInt(char *cue, unsigned int *n)
 		free(line);
 		return false;
 	}
-	// y ya estoy de vuelta
-	*n = atoi(line);
+	wholeN = atoi(line);
 	free(line);
-	if (*n > 0)
+	if (wholeN >= 0)
 	{
+		*n = (unsigned int) wholeN;
 		return true;
 	}
 	else

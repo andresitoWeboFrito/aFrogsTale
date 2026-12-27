@@ -43,7 +43,11 @@ void cleanScreen(Screens current)
 {
 	if (current == PlayGame)
 	{
-		// this one needs for sure clean up. at least for the map
+		cleanGame();
+	}
+	else if (current == MapGenerator)
+	{
+		cleanGenerator();
 	}
 	else
 	{

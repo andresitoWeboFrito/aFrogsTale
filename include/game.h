@@ -282,5 +282,7 @@ void setCoinAnimation(Coin *coin, const AnimationsDatabase *db);
 /* Functions of game.c */
 void runGame(AppData *data);
 bool loadGameSprites();
+void cleanGame();
+
 
 #endif // GAME_H
