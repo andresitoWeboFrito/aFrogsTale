@@ -17,9 +17,7 @@ TODOS:
 	- add a map selector
 	- add a map editor
 	- unload everything after a scene has ended OR only load the sprites once (main title and so)
-
-BUGS:
- - If the map is not correctly loaded it just stays in a loop printing that it faied. Should it ust go to the main menu?
+	- add transition from main menu -> ESC key pressed to closing the game
 	*/
 
 bool loadSprites()

@@ -40,7 +40,11 @@ bool loadGameSprites()
 void runGame(AppData *data)
 {
 	if (!initGame(&gameData, data->mapPath))
+	{
+		data->nextScreen = MainMenu;
+		changeScreen(data);
 		return;
+	}
 
 	while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))
 	{
@@ -89,5 +93,4 @@ void runGame(AppData *data)
 	// 		loopAnimationsAfterEnd(GetFrameTime(), &game);
 	// 		game.finishTimer += GetFrameTime();
 	// 	}
-
 }
