@@ -8,16 +8,14 @@ TODOS:
 	- improve walls and borders
 	- add different ground textures
 	- add sounds
-	- add main title and ui?
 	- function to update all of the timers
 	- move the update of the game state to somewhere else?
 	- add a pointer to each entity (player, enemy, coins, etc) with the possible animations (database like)
 	- make prettier Screens, selections and UI
-	- Separate the handling of the window from the game data / etc
 	- add a map selector
 	- add a map editor
-	- unload everything after a scene has ended OR only load the sprites once (main title and so)
 	- add transition from main menu -> ESC key pressed to closing the game
+	en fin a ver si cargase el tiempo
 	*/
 
 bool loadSprites()

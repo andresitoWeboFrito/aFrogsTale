@@ -6,7 +6,7 @@ This is the game I'm planing to work for the next few weeks in terra. It is a ga
 
 ## Getting the game
 
-You can get the latest release from [here](https://github.com/andresitoWeboFrito/aFrogsTale/releases/tag/week9)
+You can get the latest release from [here](https://github.com/andresitoWeboFrito/aFrogsTale/releases/tag/week10)
 Inside it is an .tar.gz file with the executables and the required game assets (sprites and maps folders)
 
 ## Compiling
@@ -23,10 +23,10 @@ The following commands are available:
 - make fclean: deletes the executable (aFrogsTale) and the object files (.o)
 - make re: performs fclean and the recompiles everything
 
-## Playing
+## The actual game
+### Playing
 
 From week 9 release on wards, the game features a Main Title screen. In this scren you can use the left and right arrows to select a "mode" and press the 'ENTER' key to select it.
-At the moment only the play game is available. The Map Generator will take you to an empty page.
 
 The game can be played by launching the linux executable with ```./aFrogsTale ```
 - Use WASD keys to move our samurai frog.
@@ -41,26 +41,22 @@ Ps: Now you can directly load your own game map by passing its path when executi
 
 Go and have some fun!
 
+### Map Generator
 
+From week's 7 release on there is also a map generator included! From week 10 release on, the map generator is included in the main executable, by selecting the "Map Generator" option on the main screen
 
-## Map Generator
-# EDIT THIS!!!
+Its screen is currently not working, there you get asked to use the terminal to input the required data.
+After your map is generated you will be asked if you want to play it!
 
-From week's 7 release on there is also a map generator included!
-
-The plan is to be able to generate the maps directly from the main menu of the game (once it exists)
-
-As of now you can find it attached to the release. Its code lives in the `mapGenerator/` folder.
 Go and check it out!
 
-### Executing the map generator
-
-To execute the generator just run the `./mapGenerator <mapWidth> <mapHeight>`. It expects to receive the width and height of the map as arguments.
-
-For a map with width 7 and height 10 it would be then `./mapGenerator 7 10`
-
-The generated map will be called `generated.map`. You can play your freshly created map by passing it to the aFrogsTale executable like this: `./aFrogsTale generated.map`
+The generated map will be called `generated.map`. And will be place upon the maps/generated/ folder.
+You can also play your freshly created map later by passing it to the aFrogsTale executable like this: `./aFrogsTale maps/generated/generated.map`
 Have fun! :)
+
+PS: a quick note, if you select a really small map, it might happen that on the higher difficulties the resulting map is not playable because it misses some required items (mainly the player or the door)
+That happens because the map generator is not super constrained and it is running some random numbers to decide what to put in each tile. Choose a bigger grid, or an easier difficulty and it should be fixed :)
+
 
 ## Some Screenshots of the game
 Here you can see some screenshots of how the game looks.
