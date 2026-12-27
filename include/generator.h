@@ -8,6 +8,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <errno.h>
+#include <sys/stat.h>
 
 /******************************************************************************
  * Defines
@@ -48,9 +50,11 @@ bool generateMap();
 /* utils.c */
 char **initMap(size_t x, size_t y);
 void addWalls(MapData *mapData);
-void saveMap(const MapData *mapData, const char *fileName);
+bool saveMap(const MapData *mapData, const char *fileName);
 void addItems(char *tile, Expectation *player, Expectation *enemies, Expectation *coins, Expectation *door);
 bool expectationFulfilled(const Expectation *expect);
 bool askForUnsignedInt(char *cue, unsigned int *n);
+char askForChar(char *cue);
+
 
 #endif // GENERATOR_H

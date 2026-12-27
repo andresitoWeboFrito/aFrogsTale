@@ -43,6 +43,7 @@ Go and have some fun!
 
 
 ## Map Generator
+# EDIT THIS!!!
 
 From week's 7 release on there is also a map generator included!
 

@@ -66,14 +66,21 @@ void addWalls(MapData *mapData)
 	mapData->map[mapData->y - 1][mapData->x] = '\0';
 }
 
-void saveMap(const MapData *mapData, const char *fileName)
+bool saveMap(const MapData *mapData, const char *fileName)
 {
+	// try to make the maps/generated folder
+	if (mkdir("maps/generated", 0755) == -1 && errno != EEXIST)
+	{
+		printf("%sCouldn't create the maps/generated folder%s", TERM_RED, TERM_RESET);
+		return false;
+	}
+
 	FILE *file = fopen(fileName, "w");
 
 	if (file == NULL)
 	{
 		printf("%sCouldn't create the file with name:%s\n%s", TERM_RED, fileName, TERM_RESET);
-		return;
+		return false;
 	}
 
 	for (size_t i = 0; i < mapData->y; i++)
@@ -82,6 +89,7 @@ void saveMap(const MapData *mapData, const char *fileName)
 	}
 
 	fclose(file);
+	return true;
 }
 
 void addItems(char *tile, Expectation *player, Expectation *enemies, Expectation *coins, Expectation *door)
@@ -147,19 +155,7 @@ bool askForUnsignedInt(char *cue, unsigned int *n)
 		free(line);
 		return false;
 	}
-
-	// check if the number is positive
-	size_t i = 0;
-	while (line[i] && line[i] != '-')
-	{
-		i++;
-	}
-	if (line[i] == '-')
-	{
-		// number is negative
-		free(line);
-		return (false);
-	}
+	// y ya estoy de vuelta
 	*n = atoi(line);
 	free(line);
 	if (*n > 0)
@@ -170,4 +166,22 @@ bool askForUnsignedInt(char *cue, unsigned int *n)
 	{
 		return false;
 	}
+}
+
+char askForChar(char *cue)
+{
+	char *line = NULL;
+	char ret;
+	size_t lineSize = 0;
+
+	printf("%s", cue);
+	if (getline(&line, &lineSize, stdin) == -1)
+	{
+		// reading line failed
+		free(line);
+		return '0';
+	}
+	ret = line[0];
+	free(line);
+	return (ret);
 }

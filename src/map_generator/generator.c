@@ -2,7 +2,7 @@
 
 void drawGenerator()
 {
-	char *text = "Map Generator is not yet available :(\0";
+	char *text = "Follow the instructions in the shell\n";
 	int textLen = MeasureText(text, FONT_SIZE);
 	int screenWidth = GetScreenWidth();
 	int screenHeigth = GetScreenHeight();
@@ -21,7 +21,6 @@ bool loadGeneratorSprites()
 
 /* TODO:
 	- optional parameters
-	- check that there are no negative numbers inptued in the size before using atoi
 */
 
 bool generateMap()
@@ -34,7 +33,7 @@ bool generateMap()
 	{
 		printf("Invalid input! Has to be a number greater than 0\n");
 	}
-	while (!askForUnsignedInt("Input themap height: ", &mapData.y))
+	while (!askForUnsignedInt("Input the map height: ", &mapData.y))
 	{
 		printf("Invalid input! Has to be a number greater than 0\n");
 	}
@@ -53,7 +52,8 @@ bool generateMap()
 		mapData.player.expected = 1;
 
 		addWalls(&mapData);
-		saveMap(&mapData, "generated.map");
+		if (!saveMap(&mapData, "maps/generated/generated.map"))
+			return false;
 		return true;
 	}
 	else
@@ -65,12 +65,25 @@ bool generateMap()
 void runGenerator(AppData *data)
 {
 	drawGenerator();
-	generateMap();
-
-	while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))
+	if (generateMap())
 	{
-		drawGenerator();
+		if (askForChar("Do you want to play the map (y/n): ") == 'y')
+		{
+			data->nextScreen = PlayGame;
+			data->mapPath = "maps/generated/generated.map";
+			changeScreen(data);
+			return;
+		}
 	}
+	else
+	{
+		printf("Map generation failed\n");
+	}
+
+	// while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))
+	// {
+	// 	drawGenerator();
+	// }
 	data->nextScreen = MainMenu;
 	changeScreen(data);
 }
