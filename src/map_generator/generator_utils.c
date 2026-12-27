@@ -185,3 +185,31 @@ char askForChar(char *cue)
 	free(line);
 	return (ret);
 }
+
+void setExpectations(MapData *mapData, unsigned int difficulty)
+{
+	mapData->coins.currently = 0;
+	mapData->door.currently = 0;
+	mapData->enemies.currently = 0;
+	mapData->player.currently = 0;
+
+	// General expectations
+	mapData->door.expected = 1;
+	mapData->player.expected = 1;
+
+	if (difficulty == 0) // easy
+	{
+		mapData->coins.expected = 5;
+		mapData->enemies.expected = 2;
+	}
+	else if (difficulty == 1) // normal
+	{
+		mapData->coins.expected = 10;
+		mapData->enemies.expected = 5;
+	}
+	else // hard
+	{
+		mapData->coins.expected = 15;
+		mapData->enemies.expected = 8;
+	}
+}

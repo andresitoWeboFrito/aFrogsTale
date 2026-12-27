@@ -27,8 +27,9 @@ bool generateMap()
 {
 
 	MapData mapData;
-	// TODO: add +2 to x and y to already leave space for the outer walls?
+	unsigned int difficulty;
 
+	// TODO: add +2 to x and y to already leave space for the outer walls?
 	while (!askForUnsignedInt("Input the map witdth: ", &mapData.x))
 	{
 		printf("Invalid input! Has to be a number greater than 0\n");
@@ -37,20 +38,15 @@ bool generateMap()
 	{
 		printf("Invalid input! Has to be a number greater than 0\n");
 	}
+	while (!askForUnsignedInt("How hard do you want it to be? (0/1/2 = Easy/Medium/Hard): ", &difficulty))
+	{
+		printf("Invalid input! Has to be a number greater than 0\n");
+	}
 
 	mapData.map = initMap(mapData.x, mapData.y);
 	if (mapData.map != NULL)
 	{
-		// TODO: move init of expectations to another func (could also be adjusted to difficulty?)
-		mapData.coins.currently = 0;
-		mapData.coins.expected = 3;
-		mapData.door.currently = 0;
-		mapData.door.expected = 1;
-		mapData.enemies.currently = 0;
-		mapData.enemies.expected = 3;
-		mapData.player.currently = 0;
-		mapData.player.expected = 1;
-
+		setExpectations(&mapData, difficulty);
 		addWalls(&mapData);
 		if (!saveMap(&mapData, "maps/generated/generated.map"))
 			return false;
@@ -82,7 +78,7 @@ void runGenerator(AppData *data)
 
 	// while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))
 	// {
-	// 	drawGenerator();
+	// 	drawGenerator(); 
 	// }
 	data->nextScreen = MainMenu;
 	changeScreen(data);

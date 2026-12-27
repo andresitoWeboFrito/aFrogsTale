@@ -55,6 +55,6 @@ void addItems(char *tile, Expectation *player, Expectation *enemies, Expectation
 bool expectationFulfilled(const Expectation *expect);
 bool askForUnsignedInt(char *cue, unsigned int *n);
 char askForChar(char *cue);
-
+void setExpectations(MapData *mapData, unsigned int difficulty);
 
 #endif // GENERATOR_H
