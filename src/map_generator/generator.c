@@ -1,17 +1,24 @@
 #include "aFrogsTale.h"
+#define RAYGUI_IMPLEMENTATION
+#include "raygui.h"
 
 static MapData mapData;
 
-void drawGenerator()
+void drawGenerator(char *sizeInput, bool *editSizeInput)
 {
-	char *text = "Follow the instructions in the shell\n";
-	int textLen = MeasureText(text, FONT_SIZE);
-	int screenWidth = GetScreenWidth();
-	int screenHeigth = GetScreenHeight();
+	// char *text = "Follow the instructions in the shell\n";
+	// int textLen = MeasureText(text, FONT_SIZE);
+	// int screenWidth = GetScreenWidth();
+	// int screenHeigth = GetScreenHeight();
 
 	BeginDrawing();
 	ClearBackground(BLACK);
-	DrawText(text, (screenWidth - textLen) / 2, screenHeigth / 2, FONT_SIZE, WHITE);
+	// DrawText(text, (screenWidth - textLen) / 2, screenHeigth / 2, FONT_SIZE, WHITE);
+	if (GuiTextBox((Rectangle){100, 100, 100, 50}, sizeInput, sizeof(*sizeInput), *editSizeInput))
+	{
+		*editSizeInput = !(*editSizeInput);
+		printf("%u ,%s\n", sizeof(*sizeInput), sizeInput);
+	}
 	EndDrawing();
 }
 
@@ -23,6 +30,14 @@ bool loadGeneratorSprites()
 
 /* TODO:
 	- optional parameters
+*/
+
+/*
+Input values:
+	- size x
+	- size y
+	- difficultty (checkbox)
+	- for version 2: path & name
 */
 
 bool generateMap()
@@ -65,28 +80,33 @@ bool generateMap()
 
 void runGenerator(AppData *data)
 {
-	drawGenerator();
-	if (generateMap())
-	{
-		if (askForChar("Do you want to play the map (y/n): ") == 'y')
-		{
-			data->nextScreen = PlayGame;
-			data->mapPath = "maps/generated/generated.map";
-			changeScreen(data);
-			return;
-		}
-	}
-	else
-	{
-		printf("Map generation failed\n");
-	}
+	// UI variables
+	char widthInput[20] = "SizeX\0";
+	char heightInput[20] = "SizeY\0";
+	bool editSizeInput = false;
 
-	// while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))
+	// if (generateMap())
 	// {
-	// 	drawGenerator();
+	// 	if (askForChar("Do you want to play the map (y/n): ") == 'y')
+	// 	{
+	// 		data->nextScreen = PlayGame;
+	// 		data->mapPath = "maps/generated/generated.map";
+	// 		changeScreen(data);
+	// 		return;
+	// 	}
 	// }
+	// else
+	// {
+	// 	printf("Map generation failed\n");
+	// }
+
+	while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))
+	{
+		drawGenerator(widthInput, &editSizeInput);
+	}
 	data->nextScreen = MainMenu;
 	changeScreen(data);
+	// idea is to generate the gui boxes
 }
 
 void cleanGenerator()

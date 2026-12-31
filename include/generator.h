@@ -18,6 +18,13 @@
 /******************************************************************************
  * Enums
  ******************************************************************************/
+typedef enum
+{
+	Width,
+	Height,
+	Path,
+	None
+} InputBox;
 
 /******************************************************************************
  * Structs
@@ -27,6 +34,7 @@ typedef struct
 	size_t expected;
 	size_t currently;
 } Expectation;
+
 typedef struct
 {
 	unsigned int x;
@@ -37,12 +45,20 @@ typedef struct
 	Expectation coins;
 	Expectation door;
 } MapData;
+
+typedef struct 
+{
+	char width[25];
+	char heigth[25];
+	InputBox activeBox;
+} InputData;
+
 /******************************************************************************
  * Functions
  ******************************************************************************/
 /* Functios of generator.c */
 void runGenerator(AppData *data);
-void drawGenerator();
+void drawGenerator(char *sizeInput, bool *editSizeInput);
 bool loadGeneratorSprites();
 bool generateMap();
 void cleanGenerator();
