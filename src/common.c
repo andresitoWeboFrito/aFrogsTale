@@ -2,6 +2,10 @@
 
 void freeMap(char **map)
 {
+	if (!map)
+	{
+		return;
+	}
 	size_t i = 0;
 	while (map[i])
 	{
