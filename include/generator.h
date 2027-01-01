@@ -23,7 +23,7 @@ typedef enum
 	Width,
 	Height,
 	Path,
-	None
+	BoxNone
 } InputBox;
 
 /******************************************************************************
@@ -58,7 +58,7 @@ typedef struct
  ******************************************************************************/
 /* Functios of generator.c */
 void runGenerator(AppData *data);
-void drawGenerator(char *sizeInput, bool *editSizeInput);
+void drawGenerator(InputData *input);
 bool loadGeneratorSprites();
 bool generateMap();
 void cleanGenerator();

@@ -14,7 +14,7 @@ TODOS:
 	- make prettier Screens, selections and UI
 	- add a map selector
 	- add a map editor
-	- add transition from main menu -> ESC key pressed to closing the game
+	- add transition from main menu -> ESC key pressed to closing the game (if pressing e the window closes)
 	en fin a ver si cargase el tiempo
 	*/
 

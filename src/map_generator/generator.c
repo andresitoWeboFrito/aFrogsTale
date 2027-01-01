@@ -4,7 +4,7 @@
 
 static MapData mapData;
 
-void drawGenerator(char *sizeInput, bool *editSizeInput)
+void drawGenerator(InputData *input)
 {
 	// char *text = "Follow the instructions in the shell\n";
 	// int textLen = MeasureText(text, FONT_SIZE);
@@ -14,11 +14,38 @@ void drawGenerator(char *sizeInput, bool *editSizeInput)
 	BeginDrawing();
 	ClearBackground(BLACK);
 	// DrawText(text, (screenWidth - textLen) / 2, screenHeigth / 2, FONT_SIZE, WHITE);
-	if (GuiTextBox((Rectangle){100, 100, 100, 50}, sizeInput, sizeof(*sizeInput), *editSizeInput))
+	if (GuiTextBox((Rectangle){100, 100, 450, 70}, input->heigth, sizeof(input->heigth), input->activeBox == Height))
 	{
-		*editSizeInput = !(*editSizeInput);
-		printf("%u ,%s\n", sizeof(*sizeInput), sizeInput);
+		// TODO: move this to a toogle func?
+		if (input->activeBox == Height)
+		{
+			input->activeBox = BoxNone;
+			printf("Height box deactivated\n");
+		}
+		else
+		{
+			input->activeBox = Height;
+			printf("Height box activated\n");
+		}
+
+		printf("%lu ,%s\n", sizeof(input->heigth), input->heigth);
 	}
+
+	if (GuiTextBox((Rectangle){100, 200, 450, 70}, input->width, sizeof(input->width), input->activeBox == Width))
+	{
+		// TODO: move this to a toogle func?
+		if (input->activeBox == Width)
+		{
+			input->activeBox = BoxNone;
+			printf("Width box deactivated\n");
+		}
+		else
+		{
+			input->activeBox = Width;
+			printf("Width box activated\n");
+		}
+	}
+
 	EndDrawing();
 }
 
@@ -81,9 +108,12 @@ bool generateMap()
 void runGenerator(AppData *data)
 {
 	// UI variables
-	char widthInput[20] = "SizeX\0";
-	char heightInput[20] = "SizeY\0";
-	bool editSizeInput = false;
+	InputData input;
+
+	// Todo: move to init?
+	input.activeBox = BoxNone;
+	strncpy(input.heigth, "Input heigth", sizeof(input.heigth));
+	strncpy(input.width, "Input width", sizeof(input.width));
 
 	// if (generateMap())
 	// {
@@ -102,7 +132,7 @@ void runGenerator(AppData *data)
 
 	while (!WindowShouldClose() && !IsKeyPressed(KEY_ESCAPE))
 	{
-		drawGenerator(widthInput, &editSizeInput);
+		drawGenerator(&input);
 	}
 	data->nextScreen = MainMenu;
 	changeScreen(data);
