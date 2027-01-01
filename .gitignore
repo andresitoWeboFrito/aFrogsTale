@@ -1,5 +1,5 @@
 *.o
-include/raylib
+external/raylib
 aFrogsTale
 mapGenerator/mapGenerator
 *tar.gz

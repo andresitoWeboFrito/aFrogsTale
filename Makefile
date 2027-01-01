@@ -1,7 +1,7 @@
 NAME = aFrogsTale
 
 CC = gcc
-FLAGS = -Wall -Wextra -Iinclude -g
+FLAGS = -Wall -Wextra -Iinclude -g -isystem external
 LIBS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 SRC = 	src/main.c \
